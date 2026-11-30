@@ -1,0 +1,36 @@
+name: Bug report
+description: The extension clicked the wrong control, broke a page, or showed an error.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open https://...
+        2. ...
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: 0.2.1
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131 on macOS
+  - type: textarea
+    id: errors
+    attributes:
+      label: Errors from chrome://extensions
+      render: text

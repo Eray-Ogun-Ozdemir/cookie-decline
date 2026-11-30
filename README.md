@@ -1,12 +1,30 @@
-<img src="public/icons/icon-128.png" alt="Cookie Decline logo" width="96" height="96">
+<div align="center">
+
+<img src="public/icons/icon-128.png" alt="Cookie Decline logo" width="112" height="112">
 
 # Cookie Decline
 
 **Say no to optional cookies. Keep browsing.**
 
-Cookie Decline is a Chrome extension that declines supported cookie consent requests, turns off recognized optional consent settings, and dismisses supported website notification prompts. It runs locally in your browser using TypeScript, HTML, CSS, and Manifest V3.
+[![CI](https://github.com/Eray-Ogun-Ozdemir/cookie-decline/actions/workflows/ci.yml/badge.svg)](https://github.com/Eray-Ogun-Ozdemir/cookie-decline/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2f6b4f.svg)](LICENSE)
+![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Languages](https://img.shields.io/badge/consent%20languages-EN%20%C2%B7%20DE%20%C2%B7%20TR-c0392b)
+
+[**Try the live preview**](https://eray-ogun-ozdemir.github.io/cookie-decline/) · [Install](#install-in-chrome) · [Report a website](https://github.com/Eray-Ogun-Ozdemir/cookie-decline/issues/new?template=site-not-supported.yml) · [Türkçe](README.tr.md)
+
+</div>
+
+Cookie Decline is a Chrome extension that declines supported cookie consent requests, turns off recognized optional consent settings, and dismisses supported website notification prompts. It runs entirely in your browser: no backend, no telemetry, no tracking.
 
 The interface is in English. Consent detection supports **English, German, and Turkish**.
+
+<p align="center">
+  <img src="docs/images/popup.png" alt="Cookie Decline popup with the auto-decline switch turned on" width="300">
+  &nbsp;&nbsp;
+  <img src="docs/images/demo.png" alt="Demo page showing a German cookie banner with Alle ablehnen" width="480">
+</p>
 
 ## Features
 
@@ -16,6 +34,21 @@ The interface is in English. Consent detection supports **English, German, and T
 - Dismisses supported website notification prompts using **Not now**, **Jetzt nicht**, or **Daha Sonra**, including Netmera's custom control inside a matching frame.
 - Detects consent interfaces that appear after the initial page load and runs in matching HTTP/HTTPS frames.
 - Includes a global on/off switch, an install-free preview, and automated browser tests.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Page changes] --> B{Notification prompt?}
+    B -- yes --> N["Click #quot;Not now#quot;"]
+    B -- no --> C{"#quot;Reject all#quot; inside a<br/>cookie interface?"}
+    C -- yes --> R[Click reject]
+    C -- no --> D{"#quot;Manage options#quot;?"}
+    D -- yes --> M[Open settings] --> E[Turn off each recognized<br/>optional switch] --> S[Save choices]
+    D -- no --> W[Wait for the next change]
+```
+
+Every action is tied to a recognized consent interface, each element is clicked at most once, and multi-step flows stop as soon as a control's meaning is unclear.
 
 ## Get started
 
@@ -32,11 +65,13 @@ npm run check
 
 ## Preview without installing
 
+Open the [live preview](https://eray-ogun-ozdemir.github.io/cookie-decline/), or run it locally:
+
 ```sh
 npm run preview
 ```
 
-Open **http://127.0.0.1:4174** in your browser. The preview runs the same consent rules on the example page without installing an extension.
+Then open **http://127.0.0.1:4174** in your browser. The preview runs the same consent rules on the example page without installing an extension.
 
 Use the language selector and try:
 
@@ -50,10 +85,12 @@ The preview only affects its own example page. Chrome permissions, the extension
 
 ## Install in Chrome
 
+Download the latest `cookie-decline-vX.Y.Z.zip` from [Releases](https://github.com/Eray-Ogun-Ozdemir/cookie-decline/releases) and unzip it, or build it yourself:
+
 1. Run `npm run build` to generate the `dist` folder.
 2. Open `chrome://extensions` in Chrome.
 3. Enable **Developer mode**.
-4. Click **Load unpacked** and select this project's **dist** folder.
+4. Click **Load unpacked** and select the unzipped folder or this project's **dist** folder.
 5. Pin **Cookie Decline** to the toolbar and reload any websites that were already open.
 
 The extension is enabled by default. The popup switch pauses or resumes automation across all sites, including open pages with an active content script.
@@ -87,6 +124,7 @@ The example page does not create real cookies, request native notification permi
 | `npm run preview` | Start the install-free preview on port 4174. |
 | `npm run demo` | Start the installed-extension demo on port 4173. |
 | `npm run test:browser` | Test the extension in a separate Chromium profile. |
+| `npm run build:site` | Build the install-free preview as a static site in `site`. |
 
 After changing HTML, CSS, or the manifest, run `npm run build`. Then reload the extension at `chrome://extensions` and refresh the website being tested. The TypeScript watcher does not automatically copy changes from `public`.
 
@@ -118,7 +156,7 @@ Chrome's **Errors** screen may retain entries from an earlier build. After rebui
 
 ### Adding support for another consent interface
 
-Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts`, or `src/notifications.ts`. Add tests for both the intended action and similar-looking unrelated controls. Avoid generic text matching that could click buttons outside a consent interface.
+Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts`, or `src/notifications.ts`. Add tests for both the intended action and similar-looking unrelated controls. Avoid generic text matching that could click buttons outside a consent interface. See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## Privacy and permissions
 
@@ -153,8 +191,10 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 | `public/icons/` | Transparent logo and Chrome icons in 16, 32, 48, and 128 pixels. |
 | `assets/branding/` | Logo source and export notes. |
 | `demo/index.html` | The interactive example page. |
-| `scripts/` | Build, local server, and browser testing tools. |
+| `scripts/` | Build, local server, static preview, and browser testing tools. |
 | `tests/` | Automated behavior tests. |
+| `docs/images/` | README screenshots. |
+| `.github/` | CI, release, and Pages workflows; issue and pull request templates. |
 
 ## References
 
@@ -162,3 +202,9 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 - [Chrome storage API](https://developer.chrome.com/docs/extensions/reference/api/storage)
 - [Load an unpacked extension](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world)
 - [Debug Chrome extensions](https://developer.chrome.com/docs/extensions/get-started/tutorial/debug)
+
+## Contributing and license
+
+Contributions are welcome, especially new consent interfaces and languages. Read [CONTRIBUTING.md](CONTRIBUTING.md) and see [CHANGELOG.md](CHANGELOG.md) for release history.
+
+Released under the [MIT License](LICENSE).

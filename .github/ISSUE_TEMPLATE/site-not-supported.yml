@@ -1,0 +1,52 @@
+name: Website not supported
+description: A cookie or notification prompt was not declined automatically.
+title: "[Site] "
+labels: [site-support]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please don't include personal data, account pages, or URLs with private tokens.
+  - type: input
+    id: url
+    attributes:
+      label: Website URL
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: prompt
+    attributes:
+      label: Prompt type
+      options:
+        - Cookie consent banner
+        - Cookie "Manage options" / preferences screen
+        - Website notification prompt
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: labels
+    attributes:
+      label: Button labels shown
+      description: The exact text of the buttons, e.g. "Accept all", "Reject all", "Manage options".
+  - type: input
+    id: cmp
+    attributes:
+      label: Consent platform (if known)
+      description: e.g. OneTrust, Cookiebot, Didomi, Usercentrics, Google Funding Choices, Quantcast.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Page language
+      options: [English, Deutsch, Türkçe, Other]
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: Screenshots are welcome.
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: 0.2.1
