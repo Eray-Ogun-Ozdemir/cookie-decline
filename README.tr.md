@@ -1,0 +1,78 @@
+<div align="center">
+
+<img src="public/icons/icon-128.png" alt="Cookie Decline logosu" width="112" height="112">
+
+# Cookie Decline
+
+**İsteğe bağlı çerezlere hayır de. Gezinmeye devam et.**
+
+[![CI](https://github.com/Eray-Ogun-Ozdemir/cookie-decline/actions/workflows/ci.yml/badge.svg)](https://github.com/Eray-Ogun-Ozdemir/cookie-decline/actions/workflows/ci.yml)
+[![Lisans: MIT](https://img.shields.io/badge/license-MIT-2f6b4f.svg)](LICENSE)
+![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
+
+[**Canlı önizlemeyi dene**](https://eray-ogun-ozdemir.github.io/cookie-decline/) · [Kurulum](#chromea-kurulum) · [Site bildir](https://github.com/Eray-Ogun-Ozdemir/cookie-decline/issues/new?template=site-not-supported.yml) · [English](README.md)
+
+</div>
+
+Cookie Decline, desteklenen çerez onay pencerelerini otomatik olarak reddeden, tanınan isteğe bağlı izin ayarlarını kapatan ve web sitelerinin bildirim izni pencerelerini erteleyen bir Chrome eklentisidir. Tamamen tarayıcında çalışır: sunucu, telemetri ya da takip yoktur.
+
+Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca ve Türkçe** olarak tanınır.
+
+<p align="center">
+  <img src="docs/images/popup.png" alt="Otomatik reddetme anahtarı açık Cookie Decline penceresi" width="300">
+</p>
+
+## Özellikler
+
+- Çerez onay arayüzü içindeki **Tümünü reddet**, **Reject all**, **Alle ablehnen** gibi seçeneklere tıklar.
+- Desteklenen **Seçenekleri yönetin** ekranlarını açar, tanınan reklam, analiz ve meşru menfaat ayarlarını kapatır ve zorunlu çerezlere dokunmadan seçimi kaydeder.
+- Google Funding Choices onay kontrollerini destekler.
+- Bildirim izni pencerelerini **Daha Sonra**, **Not now** veya **Jetzt nicht** ile kapatır (Netmera dahil).
+- Sayfa yüklendikten sonra beliren pencereleri de yakalar ve eşleşen HTTP/HTTPS çerçevelerinde çalışır.
+- Tek tıkla tüm sitelerde durdurma/sürdürme anahtarı, kurulumsuz önizleme ve otomatik tarayıcı testleri içerir.
+
+## Chrome'a kurulum
+
+[Releases](https://github.com/Eray-Ogun-Ozdemir/cookie-decline/releases) sayfasından son `cookie-decline-vX.Y.Z.zip` dosyasını indirip aç ya da kendin derle:
+
+```sh
+npm ci
+npm run build
+```
+
+1. Chrome'da `chrome://extensions` adresini aç.
+2. **Geliştirici modu**nu etkinleştir.
+3. **Paketlenmemiş öğe yükle**'ye tıkla ve açtığın klasörü ya da projedeki **dist** klasörünü seç.
+4. **Cookie Decline**'ı araç çubuğuna sabitle ve açık sekmeleri yenile.
+
+## Geliştirme
+
+Gereksinimler: **Node.js 20+** ve npm.
+
+| Komut | Açıklama |
+| --- | --- |
+| `npm run check` | Tip kontrolü, testler ve derleme. |
+| `npm run dev` | TypeScript değişikliklerini izleyip yeniden derler. |
+| `npm test` | Kural ve yaşam döngüsü testleri. |
+| `npm run test:browser` | Eklentiyi ayrı bir Chromium profilinde test eder. |
+| `npm run preview` | Kurulumsuz önizleme (port 4174). |
+| `npm run demo` | Kurulu eklenti için demo sayfası (port 4173). |
+| `npm run build:site` | Önizlemeyi statik site olarak `site` klasörüne derler. |
+
+Yeni bir çerez arayüzü ya da dil eklemek için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bak.
+
+## Gizlilik
+
+- `storage` izni yalnızca açık/kapalı tercihini cihazında saklar.
+- Eklentinin sunucusu, hesabı, telemetrisi ya da dışarıya veri gönderimi yoktur.
+- Gezinme geçmişi ve sayfa içeriği kaydedilmez ya da gönderilmez.
+
+## Sınırlamalar
+
+- Yalnızca tanınan etiketler, bağlamlar ve kontroller desteklenir; Shadow DOM içindeki arayüzler henüz desteklenmez.
+- Anlamı ya da durumu belirsiz bir kontrolle karşılaşıldığında akış durur.
+- Eklenti var olan çerezleri silmez ve ağ isteklerini engellemez; sitenin kendi kontrollerini kullanır.
+
+## Lisans
+
+[MIT Lisansı](LICENSE) ile yayımlanmıştır.

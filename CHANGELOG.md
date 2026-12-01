@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- MIT license, contribution guide, issue and pull request templates.
+- GitHub Actions for checks, browser tests, tagged releases, and the GitHub Pages preview.
+- `npm run build:site` builds the install-free preview as a static site.
+- Turkish README.
+
+## [0.2.1] - 2026-11-19
+
+### Added
+- Cookie Decline name, cookie-and-scissors logo, and Chrome icons.
+- English popup and documentation.
+
+### Fixed
+- Content scripts left behind by an extension reload now stop safely instead of raising storage errors.
+
+## [0.2.0] - 2026-11-19
+
+### Added
+- Multi-step consent flows: opens "Manage options", turns off recognized optional and legitimate-interest settings, then saves.
+- Dismissal of website notification prompts, including Netmera's custom control.
+
+## [0.1.0] - 2026-11-19
+
+### Added
+- First version: declines recognized cookie consent prompts in English, German, and Turkish.
+
+[Unreleased]: https://github.com/Eray-Ogun-Ozdemir/cookie-decline/compare/a2c21eb...HEAD
+[0.2.1]: https://github.com/Eray-Ogun-Ozdemir/cookie-decline/commit/a2c21eb
+[0.2.0]: https://github.com/Eray-Ogun-Ozdemir/cookie-decline/commit/23b051f
+[0.1.0]: https://github.com/Eray-Ogun-Ozdemir/cookie-decline/commit/5a3b585
