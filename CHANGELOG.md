@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- New logo: a cracked cookie shield. The SVG master lives in `public/icons/`, and `npm run icons` regenerates the PNG icons.
+
 ### Added
 - MIT license, contribution guide, issue and pull request templates.
 - GitHub Actions for checks, browser tests, tagged releases, and the GitHub Pages preview.
