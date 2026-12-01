@@ -52,7 +52,7 @@ Every action is tied to a recognized consent interface, each element is clicked 
 
 ## Get started
 
-Requirements: **Node.js 20 or later**, npm, and Chrome to run the extension. Any modern browser can open the install-free preview.
+Requirements: **Node.js 22.22 or later** (22 LTS or 24 LTS; see `.nvmrc`), npm, and Chrome to run the extension. Any modern browser can open the install-free preview.
 
 Open this project folder in VS Code, then open **Terminal → New Terminal**:
 
