@@ -185,7 +185,8 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 | `src/runner.ts` | Action ordering, workflow state, and repeat-click prevention. |
 | `src/preferences.ts` | Multi-step consent settings and safe selection saving. |
 | `src/notifications.ts` | Website notification prompt dismissal. |
-| `src/content.ts` | Page observation, settings updates, and extension lifecycle handling. |
+| `src/watcher.ts` | Page observation and scan scheduling, shared by the extension and the preview. |
+| `src/content.ts` | Settings updates and extension lifecycle handling. |
 | `src/popup.ts`, `public/popup.*` | The extension popup. |
 | `src/preview.ts` | The install-free preview adapter. |
 | `public/manifest.json` | Chrome extension configuration. |
