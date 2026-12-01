@@ -38,7 +38,7 @@ jobs:
       - run: npm run test:browser
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-test-screenshots
           path: .test-output/
