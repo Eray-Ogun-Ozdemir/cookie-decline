@@ -47,7 +47,7 @@ npm run build
 
 ## Geliştirme
 
-Gereksinimler: **Node.js 20+** ve npm.
+Gereksinimler: **Node.js 22.22+** (22 LTS veya 24 LTS) ve npm.
 
 | Komut | Açıklama |
 | --- | --- |
