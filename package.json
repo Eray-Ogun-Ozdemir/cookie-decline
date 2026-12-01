@@ -34,7 +34,8 @@
     "demo": "node scripts/demo.mjs",
     "preview": "node scripts/demo.mjs --preview",
     "check": "npm run typecheck && npm test && npm run build",
-    "build:site": "node scripts/build-site.mjs"
+    "build:site": "node scripts/build-site.mjs",
+    "icons": "node scripts/export-icons.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.287",

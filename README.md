@@ -125,6 +125,7 @@ The example page does not create real cookies, request native notification permi
 | `npm run demo` | Start the installed-extension demo on port 4173. |
 | `npm run test:browser` | Test the extension in a separate Chromium profile. |
 | `npm run build:site` | Build the install-free preview as a static site in `site`. |
+| `npm run icons` | Regenerate the PNG icons from the SVG logo. |
 
 After changing HTML, CSS, or the manifest, run `npm run build`. Then reload the extension at `chrome://extensions` and refresh the website being tested. The TypeScript watcher does not automatically copy changes from `public`.
 
@@ -188,7 +189,7 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 | `src/popup.ts`, `public/popup.*` | The extension popup. |
 | `src/preview.ts` | The install-free preview adapter. |
 | `public/manifest.json` | Chrome extension configuration. |
-| `public/icons/` | Transparent logo and Chrome icons in 16, 32, 48, and 128 pixels. |
+| `public/icons/` | SVG logo master and transparent Chrome icons in 16, 32, 48, and 128 pixels. |
 | `assets/branding/` | Logo source and export notes. |
 | `demo/index.html` | The interactive example page. |
 | `scripts/` | Build, local server, static preview, and browser testing tools. |
