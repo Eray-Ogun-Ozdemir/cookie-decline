@@ -2,6 +2,8 @@ import { findRejectButtons } from './rules';
 import { findNotificationDismissButtons } from './notifications';
 import { findManageButtons, nextPreferenceAction, preferenceScope } from './preferences';
 
+export type Runner = ReturnType<typeof createRunner>;
+
 /** Click at most once per element, even if a site's banner does not disappear. */
 export function createRunner(document: Document) {
   let enabled = false;
