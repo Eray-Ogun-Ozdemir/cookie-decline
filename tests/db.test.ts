@@ -8,9 +8,23 @@ import { page } from './helpers';
 // Deutsche Bahn (bahn.de) renders its own consent layer in an open shadow root
 // on a fixed, unnamed host. It has no "Reject" button: "Only allow necessary
 // cookies" is the reject option, and "Cookie settings" is a link without href.
+// DB itself has no Turkish version; tr covers the same pattern on Turkish sites.
 const LABELS = {
-  en: { essential: 'Only allow necessary cookies', all: 'Allow all cookies', settings: 'Cookie settings', selected: 'Allow selected cookies', category: 'Consent to category' },
-  de: { essential: 'Nur erforderliche Cookies zulassen', all: 'Alle Cookies zulassen', settings: 'Zu den Cookie-Einstellungen', selected: 'Ausgewählte Cookies zulassen', category: 'Zustimmung zur Kategorie' },
+  en: {
+    essential: 'Only allow necessary cookies', all: 'Allow all cookies', settings: 'Cookie settings',
+    selected: 'Allow selected cookies', category: 'Consent to category',
+    necessary: 'Necessary', analysis: 'Analysis and statistics', marketing: 'Marketing',
+  },
+  de: {
+    essential: 'Nur erforderliche Cookies zulassen', all: 'Alle Cookies zulassen', settings: 'Zu den Cookie-Einstellungen',
+    selected: 'Ausgewählte Cookies zulassen', category: 'Zustimmung zur Kategorie',
+    necessary: 'Erforderlich', analysis: 'Analyse und Statistik', marketing: 'Marketing',
+  },
+  tr: {
+    essential: 'Yalnızca gerekli çerezlere izin ver', all: 'Tüm çerezlere izin ver', settings: 'Çerez ayarlarına git',
+    selected: 'Seçili çerezlere izin ver', category: 'Kategoriye onay ver:',
+    necessary: 'Gerekli', analysis: 'Analiz ve istatistik', marketing: 'Pazarlama',
+  },
 };
 
 type Labels = typeof LABELS.en;
@@ -30,9 +44,9 @@ function dbLayer(document: Document, labels: Labels, { essentialButton = true, o
       <button id="all" class="js-accept-all-cookies">${labels.all}</button>
     </div>
     <div id="details" hidden>
-      <div><input type="checkbox" id="necessary" checked disabled><label for="necessary">${labels.category} Necessary</label></div>
-      <div><input type="checkbox" id="analysis"${checked}><label for="analysis">${labels.category} Analysis and statistics</label></div>
-      <div><input type="checkbox" id="marketing"${checked}><label for="marketing">${labels.category} Marketing</label></div>
+      <div><input type="checkbox" id="necessary" checked disabled><label for="necessary">${labels.category} ${labels.necessary}</label></div>
+      <div><input type="checkbox" id="analysis"${checked}><label for="analysis">${labels.category} ${labels.analysis}</label></div>
+      <div><input type="checkbox" id="marketing"${checked}><label for="marketing">${labels.category} ${labels.marketing}</label></div>
       <button id="selected" class="js-accept-selected-cookies">${labels.selected}</button>
       <button id="all-details" class="js-accept-all-cookies">${labels.all}</button>
     </div>
@@ -50,7 +64,7 @@ function dbLayer(document: Document, labels: Labels, { essentialButton = true, o
 }
 
 for (const [language, labels] of Object.entries(LABELS)) {
-  test(`bahn.de (${language}): "${labels.essential}" counts as reject`, () => {
+  test(`DB-style layer (${language}): "${labels.essential}" counts as reject`, () => {
     const dom = page('');
     try {
       const document = dom.window.document;
@@ -64,7 +78,7 @@ for (const [language, labels] of Object.entries(LABELS)) {
     } finally { dom.window.close(); }
   });
 
-  test(`bahn.de (${language}): without that button, settings turn optional cookies off and save`, () => {
+  test(`DB-style layer (${language}): without that button, settings turn optional cookies off and save`, () => {
     const dom = page('');
     try {
       const document = dom.window.document;

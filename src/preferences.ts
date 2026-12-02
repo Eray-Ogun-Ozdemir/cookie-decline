@@ -2,7 +2,7 @@ import { closestDeep, parentOf, queryAllDeep } from './dom';
 import { ACTIONABLE, cookieContext, isAvailable, isVisible, labelOf, normalize } from './rules';
 
 const MANAGE = new Set([
-  'Seçenekleri yönetin', 'Seçenekleri yönet', 'Tercihleri yönet', 'Tercihleri yönetin', 'Çerez ayarları',
+  'Seçenekleri yönetin', 'Seçenekleri yönet', 'Tercihleri yönet', 'Tercihleri yönetin', 'Çerez ayarları', 'Çerez ayarlarına git',
   'Manage options', 'Manage preferences', 'Cookie settings',
   'Optionen verwalten', 'Einstellungen verwalten', 'Cookie-Einstellungen', 'Zu den Cookie-Einstellungen',
 ].map(normalize));
@@ -10,7 +10,7 @@ const SAVE = new Set([
   'Tercihleri kaydet', 'Tercihlerimi kaydet', 'Ayarları kaydet', 'Seçimleri onayla',
   'Seçimlerimi onayla', 'Seçenekleri onayla', 'Seçenekleri onaylayın', 'Kaydet ve çık',
   'Save preferences', 'Save choices', 'Confirm choices', 'Confirm my choices',
-  'Allow selected cookies', 'Seçili çerezlere izin ver',
+  'Allow selected cookies', 'Seçili çerezlere izin ver', 'Seçilen çerezlere izin ver',
   'Auswahl bestätigen', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen',
 ].map(normalize));
 const CONTROLS = 'input[type="checkbox"], [role="switch"], [role="checkbox"]';

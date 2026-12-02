@@ -28,6 +28,7 @@ const REJECT_LABELS = new Set([
   'yalnızca zorunlu çerezler', 'sadece zorunlu çerezler',
   'yalnızca gerekli çerezlere izin ver', 'sadece gerekli çerezlere izin ver',
   'yalnızca zorunlu çerezlere izin ver', 'sadece zorunlu çerezlere izin ver',
+  'yalnızca gerekli çerezleri kabul et', 'sadece gerekli çerezleri kabul et',
   'reject all', 'reject all cookies', 'reject cookies', 'decline all', 'decline all cookies',
   'reject optional cookies', 'reject non-essential cookies', 'reject nonessential cookies',
   'only necessary cookies', 'necessary cookies only', 'essential cookies only',
