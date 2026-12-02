@@ -1,4 +1,4 @@
-import { containsDeep } from './dom';
+import { containsDeep, withShadowRootCache } from './dom';
 import { findRejectButtons } from './rules';
 import { findNotificationDismissButtons } from './notifications';
 import { findManageButtons, nextPreferenceAction, preferenceScope } from './preferences';
@@ -26,31 +26,37 @@ export function createRunner(document: Document) {
 
   return {
     setEnabled(value: boolean) { enabled = value; },
+    /** Click the next consent control, if any. Returns whether it clicked. */
     scan(): boolean {
       if (!enabled) return false;
-      const dismiss = findNotificationDismissButtons(document).find(button => !hasAttempted(button, 'dismiss'));
-      if (dismiss) return click(dismiss, 'dismiss');
-
-      const reject = findRejectButtons(document).find(button => !hasAttempted(button, 'reject'));
-      if (reject) {
-        if (flow && containsDeep(flow.scope, reject)) flow = undefined;
-        return click(reject, 'reject');
-      }
-
-      if (flow && (!flow.scope.isConnected || Date.now() - flow.started > 30_000 || flow.steps >= 100)) flow = undefined;
-      if (flow) {
-        const action = nextPreferenceAction(flow.scope);
-        if (!action || hasAttempted(action.element, action.kind)) return false;
-        flow.steps++;
-        if (action.kind === 'save') flow = undefined;
-        return click(action.element, action.kind);
-      }
-
-      const manage = findManageButtons(document).find(button => !hasAttempted(button, 'manage'));
-      if (!manage) return false;
-      // Keep a CMP-specific scope so another dialog can never inherit a save action.
-      flow = { scope: preferenceScope(manage), started: Date.now(), steps: 0 };
-      return click(manage, 'manage');
+      // The page does not change until the single click at the end of a scan.
+      return withShadowRootCache(next);
     },
   };
+
+  function next(): boolean {
+    const dismiss = findNotificationDismissButtons(document).find(button => !hasAttempted(button, 'dismiss'));
+    if (dismiss) return click(dismiss, 'dismiss');
+
+    const reject = findRejectButtons(document).find(button => !hasAttempted(button, 'reject'));
+    if (reject) {
+      if (flow && containsDeep(flow.scope, reject)) flow = undefined;
+      return click(reject, 'reject');
+    }
+
+    if (flow && (!flow.scope.isConnected || Date.now() - flow.started > 30_000 || flow.steps >= 100)) flow = undefined;
+    if (flow) {
+      const action = nextPreferenceAction(flow.scope);
+      if (!action || hasAttempted(action.element, action.kind)) return false;
+      flow.steps++;
+      if (action.kind === 'save') flow = undefined;
+      return click(action.element, action.kind);
+    }
+
+    const manage = findManageButtons(document).find(button => !hasAttempted(button, 'manage'));
+    if (!manage) return false;
+    // Keep a CMP-specific scope so another dialog can never inherit a save action.
+    flow = { scope: preferenceScope(manage), started: Date.now(), steps: 0 };
+    return click(manage, 'manage');
+  }
 }

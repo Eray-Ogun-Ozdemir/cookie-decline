@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { closestDeep, containsDeep, parentOf, queryAllDeep, shadowRootsIn } from '../src/dom';
+import { closestDeep, containsDeep, parentOf, queryAllDeep, shadowRootsIn, withShadowRootCache } from '../src/dom';
 import { findNotificationDismissButtons } from '../src/notifications';
 import { findRejectButtons, labelOf } from '../src/rules';
 import { createRunner } from '../src/runner';
@@ -32,6 +32,21 @@ test('dom helpers cross open shadow boundaries', () => {
     assert.equal(document.getElementById('outer')!.contains(button), false);
     assert.equal(shadowRootsIn(document).length, 2);
     assert.deepEqual(ids(queryAllDeep(document, 'button')), ['deep']);
+  } finally { dom.window.close(); }
+});
+
+test('shadow roots are looked up once while the cache is active', () => {
+  const dom = page('');
+  try {
+    const document = dom.window.document;
+    host(document, '<span></span>');
+    withShadowRootCache(() => {
+      const first = shadowRootsIn(document);
+      host(document, '<span></span>', { id: 'late' });
+      assert.equal(shadowRootsIn(document), first);
+      assert.equal(withShadowRootCache(() => shadowRootsIn(document)), first);
+    });
+    assert.equal(shadowRootsIn(document).length, 2);
   } finally { dom.window.close(); }
 });
 
