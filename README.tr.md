@@ -24,7 +24,7 @@ Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca ve Türkçe** ol
 
 ## Özellikler
 
-- Çerez onay arayüzü içindeki **Tümünü reddet**, **Reject all**, **Alle ablehnen** gibi seçeneklere tıklar.
+- Çerez onay arayüzü içindeki **Tümünü reddet**, **Reject all**, **Alle ablehnen** gibi seçeneklere tıklar. Reddet düğmesi olmayan sitelerde **Only allow necessary cookies** veya **Nur erforderliche Cookies zulassen** (Deutsche Bahn) gibi yalnızca gerekli çerezlere izin veren seçenek ret sayılır.
 - Desteklenen **Seçenekleri yönetin** ekranlarını açar, tanınan reklam, analiz ve meşru menfaat ayarlarını kapatır ve zorunlu çerezlere dokunmadan seçimi kaydeder.
 - Google Funding Choices onay kontrollerini destekler.
 - Bildirim izni pencerelerini **Daha Sonra**, **Not now** veya **Jetzt nicht** ile kapatır (Netmera dahil).
