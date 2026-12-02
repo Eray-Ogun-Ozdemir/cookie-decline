@@ -1,3 +1,4 @@
+import { parentOf, queryAllDeep } from './dom';
 import { ACTIONABLE, isAvailable, labelOf, normalize } from './rules';
 
 const DISMISS = new Set([
@@ -9,10 +10,10 @@ const DISMISS = new Set([
 export function findNotificationDismissButtons(document: Document): HTMLElement[] {
   // Netmera uses a clickable div rather than a button in its same-origin worker frame.
   const candidates = `${ACTIONABLE}, #notification-dlg #btn-later`;
-  return Array.from(document.querySelectorAll<HTMLElement>(candidates)).filter(button => {
+  return queryAllDeep(document, candidates).filter(button => {
     if (!DISMISS.has(normalize(labelOf(button))) || !isAvailable(button)) return false;
-    let parent = button.parentElement;
-    for (let depth = 0; parent && depth < 8; depth++, parent = parent.parentElement) {
+    let parent = parentOf(button) as HTMLElement | null;
+    for (let depth = 0; parent && depth < 8; depth++, parent = parentOf(parent) as HTMLElement | null) {
       if (parent.matches('body, html')) break;
       const text = normalize(parent.textContent || '');
       if (text.length > 5000) continue;

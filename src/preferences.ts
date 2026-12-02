@@ -1,3 +1,4 @@
+import { closestDeep, parentOf, queryAllDeep } from './dom';
 import { ACTIONABLE, cookieContext, isAvailable, isVisible, labelOf, normalize } from './rules';
 
 const MANAGE = new Set([
@@ -15,7 +16,7 @@ const CONTROLS = 'input[type="checkbox"], [role="switch"], [role="checkbox"]';
 const STABLE_ROOTS = '#onetrust-consent-sdk, #CybotCookiebotDialog, #didomi-host, #usercentrics-root, .fc-consent-root, .qc-cmp2-container';
 
 export function findManageButtons(document: Document): HTMLElement[] {
-  return Array.from(document.querySelectorAll<HTMLElement>(ACTIONABLE))
+  return queryAllDeep(document, ACTIONABLE)
     .filter(button => MANAGE.has(normalize(labelOf(button))) && isAvailable(button) && cookieContext(button));
 }
 
@@ -23,8 +24,8 @@ export function preferenceScope(button: HTMLElement): HTMLElement {
   const context = cookieContext(button)!;
   // The intro can be hidden when settings replace it in a sibling panel. Keep
   // the enclosing dialog, rather than accidentally following only the intro.
-  return context.closest<HTMLElement>(STABLE_ROOTS)
-    || context.closest<HTMLElement>('[role="dialog"], [role="alertdialog"], dialog')
+  return closestDeep(context, STABLE_ROOTS)
+    || closestDeep(context, '[role="dialog"], [role="alertdialog"], dialog')
     || context;
 }
 
@@ -43,8 +44,8 @@ function controlLabel(control: HTMLElement): string {
     if (labels.trim()) return normalize(labels);
   }
   // Custom switches often place their heading beside the switch rather than inside it.
-  let row = control.parentElement;
-  for (let depth = 0; row && depth < 3; depth++, row = row.parentElement) {
+  let row = parentOf(control);
+  for (let depth = 0; row && depth < 3; depth++, row = parentOf(row)) {
     const text = normalize(row.textContent || '');
     if (text && text.length < 400 && row.querySelectorAll(CONTROLS).length === 1) return text;
   }
@@ -59,7 +60,7 @@ function category(control: HTMLElement): 'necessary' | 'optional' | 'unknown' {
   if (/\b(zorunlu|gerekli|necessary|required|essential|notwendig\w*|erforderlich\w*)\b/.test(label)) return 'necessary';
   // Funding Choices exposes these as explicit consent and legitimate-interest controls.
   if (control.matches('input.fc-preference-consent, input.fc-preference-legitimate-interest')
-    && control.closest('.fc-consent-root')) return 'optional';
+    && closestDeep(control, '.fc-consent-root')) return 'optional';
   if (/reklam|kisisellestir|analitik|analiz|istatistik|pazarlama|performans|islevsel|mesru menfaat|advertis|marketing|analytics|personaliz|personalis|legitimate interest|berechtigte|statistik|funktional|konum/.test(label)) return 'optional';
   return 'unknown';
 }
@@ -78,13 +79,13 @@ export type PreferenceAction = { element: HTMLElement; kind: 'disable' | 'save' 
 /** Save only after every visible consent control has a known meaning and is off. */
 export function nextPreferenceAction(scope: HTMLElement): PreferenceAction | null {
   if (!scope.isConnected) return null;
-  if (scope.matches('[aria-busy="true"]') || Array.from(scope.querySelectorAll<HTMLElement>('[aria-busy="true"]')).some(isVisible)) return null;
-  const save = Array.from(scope.querySelectorAll<HTMLElement>(ACTIONABLE))
+  if (scope.matches('[aria-busy="true"]') || queryAllDeep(scope, '[aria-busy="true"]').some(isVisible)) return null;
+  const save = queryAllDeep(scope, ACTIONABLE)
     .find(button => SAVE.has(normalize(labelOf(button))) && isAvailable(button));
   if (!save) return null;
   let visibleControls = 0;
   let next: HTMLElement | undefined;
-  for (const control of scope.querySelectorAll<HTMLElement>(CONTROLS)) {
+  for (const control of queryAllDeep(scope, CONTROLS)) {
     const target = controlTarget(control);
     if (!target) continue;
     visibleControls++;

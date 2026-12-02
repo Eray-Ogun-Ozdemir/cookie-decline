@@ -56,6 +56,7 @@
     <button id="delayed" class="secondary">Show after 2 seconds</button>
     <button id="preferences" class="secondary">Manage options flow</button>
     <button id="stacked" class="secondary">Show both prompts</button>
+    <button id="shadow" class="secondary">Shadow DOM banner</button>
   </div>
   <p id="result" role="status">Start a demo. The result will appear here.</p>
   <p id="notification-result" role="status">No notification request has been shown.</p>
@@ -182,6 +183,44 @@
       notification.hidden = false;
       notificationResult.textContent = 'Notification request shown. Waiting for dismissal…';
       notificationResult.dataset.choice = 'pending';
+    });
+    document.querySelector('#shadow').addEventListener('click', () => {
+      clearTimeout(pending);
+      banner.hidden = true;
+      document.querySelector('#usercentrics-root')?.remove();
+      const text = translations[document.querySelector('#language').value];
+      // Like Usercentrics: an empty host first, filled inside an open shadow root a moment later.
+      const host = document.createElement('div');
+      host.id = 'usercentrics-root';
+      document.body.append(host);
+      const root = host.attachShadow({ mode: 'open' });
+      result.textContent = 'Shadow DOM banner is loading…';
+      result.dataset.choice = 'pending';
+      setTimeout(() => {
+        root.innerHTML = `<style>
+            .dialog { position: fixed; right: 24px; bottom: 24px; max-width: 360px; padding: 22px; border-radius: 16px; background: #fff; color: #183c36; border: 1px solid #dbe4d1; box-shadow: 0 12px 32px #0002; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+            h2 { margin: 0 0 6px; font-size: 18px; } p { margin: 0 0 14px; color: #586c5d; }
+            button { border: 0; border-radius: 9px; padding: 10px 14px; font: inherit; cursor: pointer; margin-right: 8px; }
+            .accept { background: #e6eddf; color: #285b41; } .reject { background: #285b41; color: #fff; }
+            .tag { display: inline-block; font-size: 11px; letter-spacing: 1px; color: #657b69; margin-bottom: 8px; }
+          </style>
+          <div class="dialog" role="dialog" aria-label="${text[0]}">
+            <span class="tag">SHADOW DOM</span>
+            <h2>${text[0]}</h2><p>${text[1]}</p>
+            <button class="accept" id="accept">${text[2]}</button><button class="reject" id="reject">${text[3]}</button>
+          </div>`;
+        root.getElementById('reject').addEventListener('click', () => {
+          host.remove();
+          result.textContent = 'Declined inside a Shadow DOM banner.';
+          result.dataset.choice = 'rejected';
+        });
+        root.getElementById('accept').addEventListener('click', () => {
+          host.remove();
+          result.textContent = 'Accepted. The extension should never click this automatically.';
+          result.dataset.choice = 'accepted';
+        });
+        result.textContent = 'Shadow DOM banner shown. Waiting for rejection…';
+      }, 300);
     });
     document.querySelector('#notification-allow').addEventListener('click', () => {
       notification.hidden = true;

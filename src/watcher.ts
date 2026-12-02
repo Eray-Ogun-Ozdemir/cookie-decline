@@ -1,3 +1,4 @@
+import { shadowRootsIn } from './dom';
 import type { Runner } from './runner';
 
 /** Attribute changes that can reveal, hide, enable, or relabel a consent control. */
@@ -7,6 +8,14 @@ export const OBSERVED_ATTRIBUTES = [
 ];
 
 export const SCAN_DELAY_MS = 200;
+
+const OBSERVE_OPTIONS: MutationObserverInit = {
+  childList: true,
+  subtree: true,
+  characterData: true,
+  attributes: true,
+  attributeFilter: OBSERVED_ATTRIBUTES,
+};
 
 export type PageWatcherOptions = {
   /**
@@ -27,7 +36,8 @@ export type PageWatcher = {
 
 /**
  * Watches a page for changes and runs the consent rules shortly after each
- * burst of mutations. Hidden tabs are not scanned; they are rescanned when they
+ * burst of mutations. Open shadow roots are observed too, as soon as a scan
+ * discovers them. Hidden tabs are not scanned; they are rescanned when they
  * become visible or are restored from the back/forward cache.
  */
 export function createPageWatcher(document: Document, runner: Runner, options: PageWatcherOptions = {}): PageWatcher {
@@ -35,6 +45,7 @@ export function createPageWatcher(document: Document, runner: Runner, options: P
   const view = document.defaultView;
   let active = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let observedRoots = new WeakSet<ShadowRoot>();
 
   function die() {
     stop();
@@ -49,6 +60,7 @@ export function createPageWatcher(document: Document, runner: Runner, options: P
       if (!active) return;
       if (!isAlive()) { die(); return; }
       if (document.visibilityState === 'hidden') return;
+      observeShadowRoots();
       if (runner.scan()) schedule();
     }, SCAN_DELAY_MS);
   }
@@ -57,12 +69,24 @@ export function createPageWatcher(document: Document, runner: Runner, options: P
   // that is not the script's global one (tests, same-origin frames).
   const Observer = view?.MutationObserver ?? MutationObserver;
   const observer = new Observer(schedule);
+  // A shadow root's contents are invisible to an observer on the document, so
+  // each newly found root gets its own observation. Inserting a host is a
+  // document mutation, so a scan always follows and picks up the new root.
+  function observeShadowRoots() {
+    for (const root of shadowRootsIn(document)) {
+      if (observedRoots.has(root)) continue;
+      observedRoots.add(root);
+      observer.observe(root, OBSERVE_OPTIONS);
+    }
+  }
+
   const onVisibilityChange = () => { if (document.visibilityState === 'visible') schedule(); };
 
   function stop() {
     active = false;
     runner.setEnabled(false);
     observer.disconnect();
+    observedRoots = new WeakSet();
     clearTimeout(timer);
     timer = undefined;
     document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -73,13 +97,8 @@ export function createPageWatcher(document: Document, runner: Runner, options: P
     stop();
     active = true;
     runner.setEnabled(true);
-    observer.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-      attributes: true,
-      attributeFilter: OBSERVED_ATTRIBUTES,
-    });
+    observer.observe(document.documentElement, OBSERVE_OPTIONS);
+    observeShadowRoots();
     document.addEventListener('visibilitychange', onVisibilityChange);
     view?.addEventListener('pageshow', schedule);
     schedule();

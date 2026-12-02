@@ -1,3 +1,4 @@
+import { containsDeep } from './dom';
 import { findRejectButtons } from './rules';
 import { findNotificationDismissButtons } from './notifications';
 import { findManageButtons, nextPreferenceAction, preferenceScope } from './preferences';
@@ -32,7 +33,7 @@ export function createRunner(document: Document) {
 
       const reject = findRejectButtons(document).find(button => !hasAttempted(button, 'reject'));
       if (reject) {
-        if (flow?.scope.contains(reject)) flow = undefined;
+        if (flow && containsDeep(flow.scope, reject)) flow = undefined;
         return click(reject, 'reject');
       }
 

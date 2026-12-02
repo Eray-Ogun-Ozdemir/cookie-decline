@@ -1,3 +1,5 @@
+import { byIdInTree, closestDeep, parentOf, queryAllDeep } from './dom';
+
 export const ACTIONABLE = 'button, a[href], [role="button"], input[type="button"], input[type="submit"]';
 
 const CMP_CONTAINERS = [
@@ -41,7 +43,7 @@ export function labelOf(element: HTMLElement): string {
   if (ariaLabel !== null) return ariaLabel;
   const labelledBy = element.getAttribute('aria-labelledby');
   if (labelledBy) {
-    return labelledBy.split(/\s+/).map(id => element.ownerDocument.getElementById(id)?.textContent ?? '').join(' ');
+    return labelledBy.split(/\s+/).map(id => byIdInTree(element, id)?.textContent ?? '').join(' ');
   }
   if (element.tagName === 'INPUT') return (element as HTMLInputElement).value;
   return element.innerText || element.textContent || '';
@@ -50,7 +52,9 @@ export function labelOf(element: HTMLElement): string {
 export function isVisible(element: HTMLElement): boolean {
   const view = element.ownerDocument.defaultView;
   if (!view || !element.isConnected || !element.getClientRects().length) return false;
-  for (let current: HTMLElement | null = element; current; current = current.parentElement) {
+  // Walk through shadow hosts too: a hidden host hides its whole shadow tree.
+  for (let current = element as Element | null; current; current = parentOf(current)) {
+    if (!(current instanceof view.HTMLElement)) continue;
     const style = view.getComputedStyle(current);
     if (current.hidden || current.hasAttribute('inert') || current.getAttribute('aria-hidden') === 'true'
       || style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse'
@@ -62,8 +66,8 @@ export function isVisible(element: HTMLElement): boolean {
 export function cookieContext(button: HTMLElement): HTMLElement | null {
   const view = button.ownerDocument.defaultView;
   if (!view) return null;
-  let container = button.parentElement;
-  for (let depth = 0; container && depth < 8; depth++, container = container.parentElement) {
+  let container = parentOf(button) as HTMLElement | null;
+  for (let depth = 0; container && depth < 8; depth++, container = parentOf(container) as HTMLElement | null) {
     if (container.tagName === 'BODY' || container.tagName === 'HTML') break;
     // Known CMP panels can be long and may describe personal data rather than cookies.
     if (container.matches(CMP_CONTAINERS)) return container;
@@ -82,13 +86,13 @@ export function cookieContext(button: HTMLElement): HTMLElement | null {
 
 export function isAvailable(element: HTMLElement): boolean {
   if (element.matches(':disabled, [disabled], [aria-disabled="true"]')
-    || element.closest('[aria-disabled="true"]') || !isVisible(element)) return false;
+    || closestDeep(element, '[aria-disabled="true"]') || !isVisible(element)) return false;
   return element.tagName !== 'A' || (element.getAttribute('href') || '').startsWith('#');
 }
 
 export function findRejectButtons(document: Document): HTMLElement[] {
   const results: HTMLElement[] = [];
-  for (const element of document.querySelectorAll<HTMLElement>(ACTIONABLE)) {
+  for (const element of queryAllDeep(document, ACTIONABLE)) {
     if (!isRejectLabel(labelOf(element)) || !isAvailable(element) || !cookieContext(element)) continue;
     results.push(element);
   }

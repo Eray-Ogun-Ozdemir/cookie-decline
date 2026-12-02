@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - New logo: a cracked cookie shield. The SVG master lives in `public/icons/`, and `npm run icons` regenerates the PNG icons.
 
 ### Added
+- Support for consent interfaces inside open Shadow DOM (such as Usercentrics): rules search and walk through open shadow roots, and the page watcher observes them.
+- A **Shadow DOM banner** demo and browser test.
 - MIT license, contribution guide, issue and pull request templates.
 - GitHub Actions for checks, browser tests, tagged releases, and the GitHub Pages preview.
 - `npm run build:site` builds the install-free preview as a static site.

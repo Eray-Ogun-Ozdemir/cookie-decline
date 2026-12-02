@@ -91,6 +91,14 @@ try {
   assert.equal(await page.locator('#notification-prompt').isVisible(), false);
   console.log('PASS: stacked notification and multi-step cookie prompts handled.');
 
+  for (const language of ['tr', 'en', 'de']) {
+    await page.selectOption('#language', language);
+    await page.click('#shadow');
+    await page.waitForFunction(() => document.querySelector('#result').dataset.choice === 'rejected');
+    assert.equal(await page.locator('#usercentrics-root').count(), 0);
+    console.log(`PASS: ${language} consent declined inside an open Shadow DOM banner.`);
+  }
+
   await popup.bringToFront();
   await popup.locator('#enabled').uncheck();
   await popup.waitForFunction(() => document.body.dataset.enabled === 'false');

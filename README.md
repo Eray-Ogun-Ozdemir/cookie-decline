@@ -33,6 +33,7 @@ The interface is in English. Consent detection supports **English, German, and T
 - Supports Google Funding Choices consent controls, including controls operated through their visible labels.
 - Dismisses supported website notification prompts using **Not now**, **Jetzt nicht**, or **Daha Sonra**, including Netmera's custom control inside a matching frame.
 - Detects consent interfaces that appear after the initial page load and runs in matching HTTP/HTTPS frames.
+- Works inside open Shadow DOM, as used by Usercentrics and other modern consent platforms.
 - Includes a global on/off switch, an install-free preview, and automated browser tests.
 
 ## How it works
@@ -79,6 +80,7 @@ Use the language selector and try:
 - **Show after 2 seconds** for a delayed prompt.
 - **Manage options flow** for a consent settings screen.
 - **Show both prompts** for a notification request and cookie consent prompt together.
+- **Shadow DOM banner** for a Usercentrics-style banner rendered inside a shadow root.
 - The on/off switch to pause and resume automation.
 
 The preview only affects its own example page. Chrome permissions, the extension popup, and behavior on other websites require the extension or the browser test suite.
@@ -108,6 +110,7 @@ Open **http://127.0.0.1:4173** in Chrome. Unlike the install-free preview, this 
 - Pause the extension and show a banner: it should remain open. Resume automation: it should be declined.
 - Run **Manage options flow**: advertising, analytics, and legitimate-interest settings should be off when saved; necessary cookies should remain enabled.
 - Run **Show both prompts**: the notification request should be dismissed, and optional cookie settings should be declined.
+- Run **Shadow DOM banner**: the banner inside the shadow root should be declined.
 - Verify that the unrelated **Reject all** button outside the consent interface is never clicked automatically.
 
 The example page does not create real cookies, request native notification permission, or send tracking requests. Real websites may remember previous consent choices and stop displaying their consent interface.
@@ -168,7 +171,8 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 
 ## Current limitations
 
-- Website coverage is limited to recognized labels, contexts, and controls. Shadow DOM and arbitrary consent interfaces are not supported.
+- Website coverage is limited to recognized labels, contexts, and controls. Arbitrary consent interfaces are not supported.
+- Open shadow roots are supported; closed shadow roots cannot be reached by extensions and are not supported.
 - Preference flows stop when a control's meaning or state is unknown, an optional setting cannot be disabled, or the flow exceeds 30 seconds or 100 actions.
 - Necessary cookies are preserved. Reversed opt-out or objection checkboxes are not changed automatically.
 - Each action is attempted once per element to prevent repeated clicking. Some websites reuse existing controls when reopening a consent interface.
@@ -181,6 +185,7 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 
 | Path | Purpose |
 | --- | --- |
+| `src/dom.ts` | Helpers that search and walk through open shadow roots. |
 | `src/rules.ts` | Rejection labels, visibility checks, and consent context detection. |
 | `src/runner.ts` | Action ordering, workflow state, and repeat-click prevention. |
 | `src/preferences.ts` | Multi-step consent settings and safe selection saving. |
