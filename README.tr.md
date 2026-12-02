@@ -29,6 +29,7 @@ Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca ve Türkçe** ol
 - Google Funding Choices onay kontrollerini destekler.
 - Bildirim izni pencerelerini **Daha Sonra**, **Not now** veya **Jetzt nicht** ile kapatır (Netmera dahil).
 - Sayfa yüklendikten sonra beliren pencereleri de yakalar ve eşleşen HTTP/HTTPS çerçevelerinde çalışır.
+- Usercentrics gibi platformların kullandığı açık Shadow DOM içinde de çalışır.
 - Tek tıkla tüm sitelerde durdurma/sürdürme anahtarı, kurulumsuz önizleme ve otomatik tarayıcı testleri içerir.
 
 ## Chrome'a kurulum
@@ -69,7 +70,7 @@ Yeni bir çerez arayüzü ya da dil eklemek için [CONTRIBUTING.md](CONTRIBUTING
 
 ## Sınırlamalar
 
-- Yalnızca tanınan etiketler, bağlamlar ve kontroller desteklenir; Shadow DOM içindeki arayüzler henüz desteklenmez.
+- Yalnızca tanınan etiketler, bağlamlar ve kontroller desteklenir. Açık shadow root'lar desteklenir; kapalı (`closed`) shadow root'lara eklentiler erişemez.
 - Anlamı ya da durumu belirsiz bir kontrolle karşılaşıldığında akış durur.
 - Eklenti var olan çerezleri silmez ve ağ isteklerini engellemez; sitenin kendi kontrollerini kullanır.
 
