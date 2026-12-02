@@ -2,15 +2,16 @@ import { closestDeep, parentOf, queryAllDeep } from './dom';
 import { ACTIONABLE, cookieContext, isAvailable, isVisible, labelOf, normalize } from './rules';
 
 const MANAGE = new Set([
-  'Seçenekleri yönetin', 'Seçenekleri yönet', 'Tercihleri yönet', 'Tercihleri yönetin', 'Çerez ayarları',
+  'Seçenekleri yönetin', 'Seçenekleri yönet', 'Tercihleri yönet', 'Tercihleri yönetin', 'Çerez ayarları', 'Çerez ayarlarına git',
   'Manage options', 'Manage preferences', 'Cookie settings',
-  'Optionen verwalten', 'Einstellungen verwalten', 'Cookie-Einstellungen',
+  'Optionen verwalten', 'Einstellungen verwalten', 'Cookie-Einstellungen', 'Zu den Cookie-Einstellungen',
 ].map(normalize));
 const SAVE = new Set([
   'Tercihleri kaydet', 'Tercihlerimi kaydet', 'Ayarları kaydet', 'Seçimleri onayla',
   'Seçimlerimi onayla', 'Seçenekleri onayla', 'Seçenekleri onaylayın', 'Kaydet ve çık',
   'Save preferences', 'Save choices', 'Confirm choices', 'Confirm my choices',
-  'Auswahl bestätigen', 'Einstellungen speichern',
+  'Allow selected cookies', 'Seçili çerezlere izin ver', 'Seçilen çerezlere izin ver',
+  'Auswahl bestätigen', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen',
 ].map(normalize));
 const CONTROLS = 'input[type="checkbox"], [role="switch"], [role="checkbox"]';
 const STABLE_ROOTS = '#onetrust-consent-sdk, #CybotCookiebotDialog, #didomi-host, #usercentrics-root, .fc-consent-root, .qc-cmp2-container';
@@ -61,7 +62,7 @@ function category(control: HTMLElement): 'necessary' | 'optional' | 'unknown' {
   // Funding Choices exposes these as explicit consent and legitimate-interest controls.
   if (control.matches('input.fc-preference-consent, input.fc-preference-legitimate-interest')
     && closestDeep(control, '.fc-consent-root')) return 'optional';
-  if (/reklam|kisisellestir|analitik|analiz|istatistik|pazarlama|performans|islevsel|mesru menfaat|advertis|marketing|analytics|personaliz|personalis|legitimate interest|berechtigte|statistik|funktional|konum/.test(label)) return 'optional';
+  if (/reklam|kisisellestir|analitik|analiz|istatistik|pazarlama|performans|islevsel|mesru menfaat|advertis|marketing|analytics|analysis|statistic|personaliz|personalis|legitimate interest|berechtigte|statistik|funktional|konum/.test(label)) return 'optional';
   return 'unknown';
 }
 

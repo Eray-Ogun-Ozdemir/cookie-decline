@@ -28,7 +28,7 @@ The interface is in English. Consent detection supports **English, German, and T
 
 ## Features
 
-- Clicks recognized rejection options such as **Reject all**, **Alle ablehnen**, and **Tümünü reddet** within a cookie consent interface.
+- Clicks recognized rejection options such as **Reject all**, **Alle ablehnen**, and **Tümünü reddet** within a cookie consent interface. Where a site offers no reject button, a necessary-only option such as **Only allow necessary cookies** or **Nur erforderliche Cookies zulassen** (Deutsche Bahn) counts as rejecting.
 - Opens supported **Manage options** screens, switches off recognized optional consent and legitimate-interest settings, and saves the selection while preserving necessary cookies.
 - Supports Google Funding Choices consent controls, including controls operated through their visible labels.
 - Dismisses supported website notification prompts using **Not now**, **Jetzt nicht**, or **Daha Sonra**, including Netmera's custom control inside a matching frame.
