@@ -154,7 +154,7 @@ The setup follows Playwright's [Chrome extension testing guide](https://playwrig
 
 ### Reloading and troubleshooting
 
-Reloading an extension invalidates its old content scripts on open pages. Refresh those pages to activate the current version. Version 0.2.1 handles invalidated or missing extension APIs by stopping the old script safely.
+Reloading an extension invalidates its old content scripts on open pages. Refresh those pages to activate the current version. The extension handles invalidated or missing extension APIs by stopping the old script safely.
 
 Chrome's **Errors** screen may retain entries from an earlier build. After rebuilding, reloading the extension, and refreshing the website, use **Clear all** to remove old entries. Investigate any errors that appear again.
 

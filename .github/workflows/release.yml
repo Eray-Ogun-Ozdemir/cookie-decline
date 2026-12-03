@@ -18,9 +18,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - name: Check that the tag matches the manifest version
+      - name: Check that the tag matches the built version
         run: |
-          manifest=$(node -p "require('./public/manifest.json').version")
+          manifest=$(node -p "require('./dist/manifest.json').version")
           if [ "v$manifest" != "$GITHUB_REF_NAME" ]; then
             echo "Tag $GITHUB_REF_NAME does not match manifest version $manifest" >&2
             exit 1

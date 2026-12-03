@@ -33,4 +33,5 @@ Use the **Website not supported** issue template. Include the URL, the exact but
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:` …).
 - Add user-facing changes to `CHANGELOG.md` under **Unreleased**.
-- To release, bump the version in `package.json`, `public/manifest.json`, and `public/popup.html`, then push a `vX.Y.Z` tag. The release workflow attaches the packaged extension zip.
+- The version is written only in `package.json` (and its lockfile). `npm run build` adds it to `dist/manifest.json`, and the popup reads it from there.
+- To release, run `npm version X.Y.Z --no-git-tag-version`, move the **Unreleased** changelog entries under the new version, and merge to `main`. Then push a `vX.Y.Z` tag on `main`. The release workflow checks that the tag matches and attaches the packaged extension zip.

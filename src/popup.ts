@@ -5,6 +5,8 @@ const status = document.querySelector<HTMLElement>('#status')!;
 const description = document.querySelector<HTMLElement>('#state-description')!;
 const error = document.querySelector<HTMLElement>('#error')!;
 
+document.querySelector<HTMLElement>('#version')!.textContent = `v${chrome.runtime.getManifest().version}`;
+
 function render(enabled: boolean) {
   toggle.checked = enabled;
   status.textContent = enabled ? 'Auto-decline on' : 'Paused';

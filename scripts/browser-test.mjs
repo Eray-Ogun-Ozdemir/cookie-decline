@@ -54,6 +54,8 @@ try {
   await popup.goto(`chrome-extension://${extensionId}/popup.html`);
   await popup.waitForFunction(() => !document.querySelector('#enabled').disabled);
   assert.equal(await popup.locator('#enabled').isChecked(), true);
+  const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(await popup.locator('#version').textContent(), `v${version}`);
   await popup.locator('.brand-mark').evaluate(image => image.decode());
   await popup.setViewportSize({ width: 360, height: 580 });
   await popup.locator('body').screenshot({ path: join(output, 'popup.png') });
