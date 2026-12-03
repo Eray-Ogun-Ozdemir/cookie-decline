@@ -12,6 +12,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - Busy pages are scanned less often. After a few scans that find nothing, the delay doubles from 200 ms up to 2 s, and goes back to 200 ms when nodes are added, a control is clicked, or the tab becomes visible again. Open shadow roots are looked up once per scan.
 - New logo: a cracked cookie shield. The SVG master lives in `public/icons/`, and `npm run icons` regenerates the PNG icons.
 
+### Fixed
+- Consent switches labeled "Non-necessary", "Not required", "Nicht erforderliche", or "Gerekli değil" were mistaken for necessary cookies and left on. They are now switched off before saving.
+
 ### Added
 - Support for consent interfaces inside open Shadow DOM (such as Usercentrics): rules search and walk through open shadow roots, and the page watcher observes them.
 - A **Shadow DOM banner** demo and browser test.

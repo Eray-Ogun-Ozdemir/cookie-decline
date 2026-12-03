@@ -18,7 +18,7 @@ export const en: Locale = {
   permission: /permission|allow|subscribe/,
 
   optOut: /\bobject\b|opt.out|do not/,
-  nonEssential: /non.essential/,
+  nonEssential: /\b(non|not)\W?(strictly )?(necessary|essential|required)/,
   necessary: /\b(necessary|required|essential)\b/,
   optional: /advertis|marketing|analytics|analysis|statistic|personaliz|personalis|legitimate interest/,
 };

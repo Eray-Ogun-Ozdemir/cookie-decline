@@ -26,7 +26,7 @@ export const tr: Locale = {
   permission: /izin|abone/,
 
   optOut: /itiraz|satma|paylasma/,
-  nonEssential: /zorunlu olmayan|gerekli olmayan/,
+  nonEssential: /\b(zorunlu|gerekli) (olmayan|degil)/,
   necessary: /\b(zorunlu|gerekli)\b/,
   optional: /reklam|kisisellestir|analitik|analiz|istatistik|pazarlama|performans|islevsel|mesru menfaat|konum/,
 };
