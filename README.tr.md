@@ -16,7 +16,7 @@
 
 Cookie Decline, desteklenen çerez onay pencerelerini otomatik olarak reddeden, tanınan isteğe bağlı izin ayarlarını kapatan ve web sitelerinin bildirim izni pencerelerini erteleyen bir Chrome eklentisidir. Tamamen tarayıcında çalışır: sunucu, telemetri ya da takip yoktur.
 
-Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca ve Türkçe** olarak tanınır.
+Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca, Türkçe, Fransızca, İspanyolca, İtalyanca, Felemenkçe ve Lehçe** olarak tanınır.
 
 <p align="center">
   <img src="docs/images/popup.png" alt="Otomatik reddetme anahtarı açık Cookie Decline penceresi" width="300">

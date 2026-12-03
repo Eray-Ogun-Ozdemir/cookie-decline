@@ -18,7 +18,7 @@
 
 Cookie Decline is a Chrome extension that declines supported cookie consent requests, turns off recognized optional consent settings, and dismisses supported website notification prompts. It runs entirely in your browser: no backend, no telemetry, no tracking.
 
-The interface is in English. Consent detection supports **English, German, and Turkish**.
+The interface is in English. Consent detection supports **English, German, Turkish, French, Spanish, Italian, Dutch, and Polish**.
 
 <p align="center">
   <img src="docs/images/popup.png" alt="Cookie Decline popup with the auto-decline switch turned on" width="300">
@@ -105,7 +105,7 @@ npm run demo
 
 Open **http://127.0.0.1:4173** in Chrome. Unlike the install-free preview, this page relies on the installed extension to perform automatic actions.
 
-- Test direct rejection in all three languages. The result should say **Declined**.
+- Test direct rejection in the three demo languages. The result should say **Declined**.
 - Test a delayed banner.
 - Pause the extension and show a banner: it should remain open. Resume automation: it should be declined.
 - Run **Manage options flow**: advertising, analytics, and legitimate-interest settings should be off when saved; necessary cookies should remain enabled.
@@ -148,7 +148,7 @@ Then run:
 npm run test:browser
 ```
 
-The suite loads the extension into a separate temporary Chromium profile. It checks all three consent languages, multi-step preferences, stacked prompts, delayed banners, the popup switch, matching frames, unrelated controls, and stale-script cleanup after an extension reload. Screenshots are written to `.test-output`.
+The suite loads the extension into a separate temporary Chromium profile. It checks the three demo languages, multi-step preferences, stacked prompts, delayed banners, the popup switch, matching frames, unrelated controls, and stale-script cleanup after an extension reload. Screenshots are written to `.test-output`.
 
 The setup follows Playwright's [Chrome extension testing guide](https://playwright.dev/docs/chrome-extensions).
 

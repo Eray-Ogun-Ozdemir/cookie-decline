@@ -1,11 +1,16 @@
 import { normalize } from '../text';
 import { de } from './de';
 import { en } from './en';
+import { es } from './es';
+import { fr } from './fr';
+import { it } from './it';
+import { nl } from './nl';
+import { pl } from './pl';
 import { tr } from './tr';
 import type { Locale } from './types';
 
 /** Every supported language. Add a new locale file here to enable it. */
-export const LOCALES: Record<string, Locale> = { en, de, tr };
+export const LOCALES: Record<string, Locale> = { en, de, tr, fr, es, it, nl, pl };
 
 type Keys<T> = { [K in keyof Locale]: Locale[K] extends T ? K : never }[keyof Locale];
 

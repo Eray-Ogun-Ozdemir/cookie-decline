@@ -39,7 +39,7 @@ body:
     id: language
     attributes:
       label: Page language
-      options: [English, Deutsch, Türkçe, Other]
+      options: [English, Deutsch, Türkçe, Français, Español, Italiano, Nederlands, Polski, Other]
   - type: textarea
     id: details
     attributes:

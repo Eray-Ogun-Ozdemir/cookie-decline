@@ -23,5 +23,5 @@ export const en: Locale = {
   optOut: /\bobject\b|opt.out|do not/,
   nonEssential: /\b(non|not)\W?(strictly )?(necessary|essential|required)/,
   necessary: /\b(necessary|required|essential)\b/,
-  optional: /advertis|marketing|analytics|analysis|statistic|personaliz|personalis|legitimate interest/,
+  optional: /advertis|marketing|analytics|analysis|statistic|personaliz|personalis|performance|preference|targeting|social media|legitimate interest/,
 };
