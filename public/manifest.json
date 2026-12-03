@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Cookie Decline",
-  "description": "Declines supported cookie consent requests and dismisses website notification prompts. Supports English, German, and Turkish.",
+  "description": "Declines supported cookie consent requests and dismisses website notification prompts. Supports 8 languages.",
   "permissions": ["storage"],
   "icons": {
     "16": "icons/icon-16.png",

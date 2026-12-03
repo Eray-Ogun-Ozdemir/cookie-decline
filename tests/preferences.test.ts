@@ -200,7 +200,7 @@ const actionFor = (label: string) => {
 
 for (const label of [
   'Non-necessary cookies', 'Not necessary cookies', 'Not strictly necessary cookies', 'Non-essential cookies',
-  'Nonessential cookies', 'Not required',
+  'Nonessential cookies', 'Not required', 'Performance cookies', 'Targeting cookies', 'Preferences', 'Social media cookies',
   'Nicht notwendige Cookies', 'Nicht erforderliche Cookies', 'Nicht unbedingt erforderliche Cookies', 'Nicht essenzielle Cookies',
   'Gerekli olmayan çerezler', 'Zorunlu olmayan çerezler', 'Gerekli değil', 'Zorunlu değil',
 ]) {
