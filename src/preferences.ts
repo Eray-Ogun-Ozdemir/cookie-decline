@@ -1,24 +1,14 @@
 import { closestDeep, parentOf, queryAllDeep } from './dom';
-import { ACTIONABLE, cookieContext, isAvailable, isVisible, labelOf, normalize } from './rules';
+import { LABELS, PATTERNS } from './locales';
+import { ACTIONABLE, cookieContext, isAvailable, isVisible, labelOf } from './rules';
+import { normalize } from './text';
 
-const MANAGE = new Set([
-  'Seçenekleri yönetin', 'Seçenekleri yönet', 'Tercihleri yönet', 'Tercihleri yönetin', 'Çerez ayarları', 'Çerez ayarlarına git',
-  'Manage options', 'Manage preferences', 'Cookie settings',
-  'Optionen verwalten', 'Einstellungen verwalten', 'Cookie-Einstellungen', 'Zu den Cookie-Einstellungen',
-].map(normalize));
-const SAVE = new Set([
-  'Tercihleri kaydet', 'Tercihlerimi kaydet', 'Ayarları kaydet', 'Seçimleri onayla',
-  'Seçimlerimi onayla', 'Seçenekleri onayla', 'Seçenekleri onaylayın', 'Kaydet ve çık',
-  'Save preferences', 'Save choices', 'Confirm choices', 'Confirm my choices',
-  'Allow selected cookies', 'Seçili çerezlere izin ver', 'Seçilen çerezlere izin ver',
-  'Auswahl bestätigen', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen',
-].map(normalize));
 const CONTROLS = 'input[type="checkbox"], [role="switch"], [role="checkbox"]';
 const STABLE_ROOTS = '#onetrust-consent-sdk, #CybotCookiebotDialog, #didomi-host, #usercentrics-root, .fc-consent-root, .qc-cmp2-container';
 
 export function findManageButtons(document: Document): HTMLElement[] {
   return queryAllDeep(document, ACTIONABLE)
-    .filter(button => MANAGE.has(normalize(labelOf(button))) && isAvailable(button) && cookieContext(button));
+    .filter(button => LABELS.manage.has(normalize(labelOf(button))) && isAvailable(button) && cookieContext(button));
 }
 
 export function preferenceScope(button: HTMLElement): HTMLElement {
@@ -56,13 +46,13 @@ function controlLabel(control: HTMLElement): string {
 function category(control: HTMLElement): 'necessary' | 'optional' | 'unknown' {
   const label = controlLabel(control);
   // Opt-out checkboxes have reversed meaning; never treat them as consent switches.
-  if (/itiraz|\bobject\b|opt.out|do not|nicht verkaufen|satma|paylasma/.test(label)) return 'unknown';
-  if (/zorunlu olmayan|gerekli olmayan|non.essential|nicht notwendig/.test(label)) return 'optional';
-  if (/\b(zorunlu|gerekli|necessary|required|essential|notwendig\w*|erforderlich\w*)\b/.test(label)) return 'necessary';
+  if (PATTERNS.optOut.test(label)) return 'unknown';
+  if (PATTERNS.nonEssential.test(label)) return 'optional';
+  if (PATTERNS.necessary.test(label)) return 'necessary';
   // Funding Choices exposes these as explicit consent and legitimate-interest controls.
   if (control.matches('input.fc-preference-consent, input.fc-preference-legitimate-interest')
     && closestDeep(control, '.fc-consent-root')) return 'optional';
-  if (/reklam|kisisellestir|analitik|analiz|istatistik|pazarlama|performans|islevsel|mesru menfaat|advertis|marketing|analytics|analysis|statistic|personaliz|personalis|legitimate interest|berechtigte|statistik|funktional|konum/.test(label)) return 'optional';
+  if (PATTERNS.optional.test(label)) return 'optional';
   return 'unknown';
 }
 
@@ -82,7 +72,7 @@ export function nextPreferenceAction(scope: HTMLElement): PreferenceAction | nul
   if (!scope.isConnected) return null;
   if (scope.matches('[aria-busy="true"]') || queryAllDeep(scope, '[aria-busy="true"]').some(isVisible)) return null;
   const save = queryAllDeep(scope, ACTIONABLE)
-    .find(button => SAVE.has(normalize(labelOf(button))) && isAvailable(button));
+    .find(button => LABELS.save.has(normalize(labelOf(button))) && isAvailable(button));
   if (!save) return null;
   let visibleControls = 0;
   let next: HTMLElement | undefined;

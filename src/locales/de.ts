@@ -1,0 +1,23 @@
+import type { Locale } from './types';
+
+export const de: Locale = {
+  reject: [
+    'Alle ablehnen', 'Alle Cookies ablehnen', 'Cookies ablehnen',
+    'Nur notwendige Cookies', 'Nur erforderliche Cookies', 'Nur essenzielle Cookies',
+    'Nur notwendige Cookies verwenden', 'Ohne Zustimmung fortfahren',
+    'Nur erforderliche Cookies zulassen', 'Nur notwendige Cookies zulassen',
+    'Nur erforderliche Cookies erlauben', 'Nur notwendige Cookies erlauben',
+  ],
+  manage: ['Optionen verwalten', 'Einstellungen verwalten', 'Cookie-Einstellungen', 'Zu den Cookie-Einstellungen'],
+  save: ['Auswahl bestätigen', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen'],
+  dismiss: ['Später', 'Jetzt nicht', 'Nein danke', 'Benachrichtigungen ablehnen'],
+
+  cookie: /\bcookie\w*\b/,
+  notification: /benachrichtigung/,
+  permission: /zulassen|erlaub/,
+
+  optOut: /nicht verkaufen/,
+  nonEssential: /nicht notwendig/,
+  necessary: /\b(notwendig\w*|erforderlich\w*)\b/,
+  optional: /marketing|statistik|funktional|berechtigte/,
+};
