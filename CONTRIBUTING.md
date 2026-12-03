@@ -15,9 +15,15 @@ See the [README](README.md#development) for the full list of commands.
 
 Use the **Website not supported** issue template. Include the URL, the exact button labels, and the consent platform if you know it.
 
-## Adding a consent interface or language
+## Adding a language
 
-1. Add explicit labels and contextual checks in `src/rules.ts` (direct rejection), `src/preferences.ts` (multi-step settings), or `src/notifications.ts` (notification prompts).
+1. Copy `src/locales/en.ts` to a file named after the language code, such as `fr.ts`, and replace the labels and patterns. `src/locales/types.ts` explains each field.
+2. Register it in `src/locales/index.ts` (one import and one entry in `LOCALES`).
+3. Add behavior tests as described below. `tests/locales.test.ts` checks the file itself automatically.
+
+## Adding a consent interface
+
+1. Add missing button labels to the matching file in `src/locales/`. Contextual checks belong in `src/rules.ts` (direct rejection), `src/preferences.ts` (multi-step settings), or `src/notifications.ts` (notification prompts).
 2. Add tests in `tests/` for **both** the intended action **and** similar-looking unrelated controls. The extension must never click a "Reject all" button outside a consent interface.
 3. Prefer exact labels and known containers over broad text matching.
 4. Run `npm run check` and, for page behavior changes, `npm run test:browser`.

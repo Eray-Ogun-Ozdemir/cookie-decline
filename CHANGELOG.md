@@ -7,9 +7,13 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 - Page observation and scan scheduling now live in a shared `src/watcher.ts` used by both the content script and the preview, with dedicated tests.
 - Node.js 22.22 or later is now required (Node 20 reached end of life). CI tests Node 22 and 24, and `.nvmrc` pins 22.
+- Consent labels and keywords now live in one file per language under `src/locales/`, with tests that check each file.
 - The version is written only in `package.json`. The build adds it to the manifest, and the popup reads it from there.
 - Busy pages are scanned less often. After a few scans that find nothing, the delay doubles from 200 ms up to 2 s, and goes back to 200 ms when nodes are added, a control is clicked, or the tab becomes visible again. Open shadow roots are looked up once per scan.
 - New logo: a cracked cookie shield. The SVG master lives in `public/icons/`, and `npm run icons` regenerates the PNG icons.
+
+### Fixed
+- Consent switches labeled "Non-necessary", "Not required", "Nicht erforderliche", or "Gerekli değil" were mistaken for necessary cookies and left on. They are now switched off before saving.
 
 ### Added
 - Support for consent interfaces inside open Shadow DOM (such as Usercentrics): rules search and walk through open shadow roots, and the page watcher observes them.

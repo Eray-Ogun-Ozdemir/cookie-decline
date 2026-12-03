@@ -1,4 +1,6 @@
 import { byIdInTree, closestDeep, parentOf, queryAllDeep } from './dom';
+import { LABELS, PATTERNS } from './locales';
+import { normalize } from './text';
 
 // Links without an href are script-driven controls (DB's "Cookie settings").
 export const ACTIONABLE = 'button, a, [role="button"], input[type="button"], input[type="submit"]';
@@ -16,34 +18,8 @@ const CMP_CONTAINERS = [
   '.qc-cmp2-container',
 ].join(',');
 
-export function normalize(value: string): string {
-  return value.replace(/[İIı]/g, 'i').toLowerCase().normalize('NFD')
-    .replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().replace(/[.!…]+$/u, '').trim();
-}
-
-const REJECT_LABELS = new Set([
-  'tümünü reddet', 'hepsini reddet', 'tüm çerezleri reddet', 'çerezleri reddet',
-  'isteğe bağlı çerezleri reddet', 'zorunlu olmayan çerezleri reddet',
-  'yalnızca gerekli çerezler', 'sadece gerekli çerezler',
-  'yalnızca zorunlu çerezler', 'sadece zorunlu çerezler',
-  'yalnızca gerekli çerezlere izin ver', 'sadece gerekli çerezlere izin ver',
-  'yalnızca zorunlu çerezlere izin ver', 'sadece zorunlu çerezlere izin ver',
-  'yalnızca gerekli çerezleri kabul et', 'sadece gerekli çerezleri kabul et',
-  'reject all', 'reject all cookies', 'reject cookies', 'decline all', 'decline all cookies',
-  'reject optional cookies', 'reject non-essential cookies', 'reject nonessential cookies',
-  'only necessary cookies', 'necessary cookies only', 'essential cookies only',
-  'use necessary cookies only', 'continue without accepting',
-  'only allow necessary cookies', 'allow only necessary cookies', 'allow necessary cookies only',
-  'only allow essential cookies', 'allow only essential cookies',
-  'alle ablehnen', 'alle cookies ablehnen', 'cookies ablehnen',
-  'nur notwendige cookies', 'nur erforderliche cookies', 'nur essenzielle cookies',
-  'nur notwendige cookies verwenden', 'ohne zustimmung fortfahren',
-  'nur erforderliche cookies zulassen', 'nur notwendige cookies zulassen',
-  'nur erforderliche cookies erlauben', 'nur notwendige cookies erlauben',
-].map(normalize));
-
 export function isRejectLabel(label: string): boolean {
-  return REJECT_LABELS.has(normalize(label));
+  return LABELS.reject.has(normalize(label));
 }
 
 export function labelOf(element: HTMLElement): string {
@@ -80,7 +56,7 @@ export function cookieContext(button: HTMLElement): HTMLElement | null {
     // Known CMP panels can be long and may describe personal data rather than cookies.
     if (container.matches(CMP_CONTAINERS)) return container;
     const text = normalize(container.textContent || '');
-    const hasCookieText = /\b(cookie\w*|cerez\w*)\b/.test(text);
+    const hasCookieText = PATTERNS.cookie.test(text);
     if (!hasCookieText || text.length > 8000) continue;
     const identifier = normalize(`${container.id} ${container.getAttribute('class') || ''}`);
     const explicitContainer = container.matches(CMP_CONTAINERS)

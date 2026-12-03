@@ -186,7 +186,9 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 | Path | Purpose |
 | --- | --- |
 | `src/dom.ts` | Helpers that search and walk through open shadow roots. |
-| `src/rules.ts` | Rejection labels, visibility checks, and consent context detection. |
+| `src/locales/` | Button labels and keywords, one file per language. |
+| `src/text.ts` | Text normalization for comparing labels. |
+| `src/rules.ts` | Reject button detection, visibility checks, and consent context detection. |
 | `src/runner.ts` | Action ordering, workflow state, and repeat-click prevention. |
 | `src/preferences.ts` | Multi-step consent settings and safe selection saving. |
 | `src/notifications.ts` | Website notification prompt dismissal. |

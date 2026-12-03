@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { nextPreferenceAction } from '../src/preferences';
 import { createRunner } from '../src/runner';
 import { page } from './helpers';
 
@@ -190,3 +191,29 @@ test('kapalıyken bildirim ve çok adımlı akışta işlem yapmaz', () => {
     assert.equal(state.saved, 0);
   } finally { state.dom.window.close(); }
 });
+
+const actionFor = (label: string) => {
+  const dom = page(`<div id="scope" role="dialog"><label><input id="control" type="checkbox" checked>${label}</label>
+    <button id="save">Save preferences</button></div>`);
+  try { return nextPreferenceAction(dom.window.document.getElementById('scope')!)?.kind; } finally { dom.window.close(); }
+};
+
+for (const label of [
+  'Non-necessary cookies', 'Not necessary cookies', 'Not strictly necessary cookies', 'Non-essential cookies',
+  'Nonessential cookies', 'Not required',
+  'Nicht notwendige Cookies', 'Nicht erforderliche Cookies', 'Nicht unbedingt erforderliche Cookies', 'Nicht essenzielle Cookies',
+  'Gerekli olmayan çerezler', 'Zorunlu olmayan çerezler', 'Gerekli değil', 'Zorunlu değil',
+]) {
+  test(`"${label}" is optional and is switched off before saving`, () => {
+    assert.equal(actionFor(label), 'disable');
+  });
+}
+
+for (const label of [
+  'Necessary cookies', 'Strictly necessary cookies', 'Required', 'Essential cookies',
+  'Notwendige Cookies', 'Unbedingt erforderliche Cookies', 'Gerekli çerezler', 'Zorunlu çerezler',
+]) {
+  test(`"${label}" is necessary and stays on`, () => {
+    assert.equal(actionFor(label), 'save');
+  });
+}
