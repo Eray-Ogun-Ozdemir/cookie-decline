@@ -12,12 +12,12 @@ export const tr: Locale = {
   ],
   manage: [
     'Seçenekleri yönetin', 'Seçenekleri yönet', 'Tercihleri yönet', 'Tercihleri yönetin',
-    'Çerez ayarları', 'Çerez ayarlarına git',
+    'Çerez ayarları', 'Çerez ayarlarına git', 'Tercihler', 'Çerez tercihleri',
   ],
   save: [
     'Tercihleri kaydet', 'Tercihlerimi kaydet', 'Ayarları kaydet', 'Seçimleri onayla',
     'Seçimlerimi onayla', 'Seçenekleri onayla', 'Seçenekleri onaylayın', 'Kaydet ve çık',
-    'Seçili çerezlere izin ver', 'Seçilen çerezlere izin ver',
+    'Seçimimi kaydet', 'Seçimlerimi kaydet', 'Seçili çerezlere izin ver', 'Seçilen çerezlere izin ver',
   ],
   dismiss: ['Daha sonra', 'Şimdi değil', 'Hayır teşekkürler', 'Bildirimleri reddet'],
 

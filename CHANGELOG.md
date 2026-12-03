@@ -17,6 +17,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 - Support for consent interfaces inside open Shadow DOM (such as Usercentrics): rules search and walk through open shadow roots, and the page watcher observes them.
+- Cookie settings that open in a separate panel beside the banner, and categories shown as single radio buttons (enroutejewelry.com). "Preferences" and "Save my choice" are recognized, with German and Turkish equivalents.
 - A **Shadow DOM banner** demo and browser test.
 - Deutsche Bahn (bahn.de) consent layer: "Only allow necessary cookies" / "Nur erforderliche Cookies zulassen" now counts as reject (with Turkish equivalents such as "Yalnızca gerekli çerezlere izin ver"), and its settings flow ("Allow selected cookies") is recognized. Links without an `href` are treated as buttons; links to other pages are still never clicked.
 - MIT license, contribution guide, issue and pull request templates.

@@ -1,7 +1,7 @@
 import { containsDeep, withShadowRootCache } from './dom';
 import { findRejectButtons } from './rules';
 import { findNotificationDismissButtons } from './notifications';
-import { findManageButtons, nextPreferenceAction, preferenceScope } from './preferences';
+import { canSave, findManageButtons, nextPreferenceAction, preferencePanels, preferenceScope } from './preferences';
 
 export type Runner = ReturnType<typeof createRunner>;
 
@@ -9,7 +9,7 @@ export type Runner = ReturnType<typeof createRunner>;
 export function createRunner(document: Document) {
   let enabled = false;
   const attempted = new WeakMap<HTMLElement, Set<string>>();
-  let flow: { scope: HTMLElement; started: number; steps: number } | undefined;
+  let flow: { scope: HTMLElement; openBefore: HTMLElement[]; started: number; steps: number } | undefined;
 
   function hasAttempted(element: HTMLElement, kind: string): boolean {
     return attempted.get(element)?.has(kind) || false;
@@ -44,7 +44,15 @@ export function createRunner(document: Document) {
       return click(reject, 'reject');
     }
 
-    if (flow && (!flow.scope.isConnected || Date.now() - flow.started > 30_000 || flow.steps >= 100)) flow = undefined;
+    if (flow && (Date.now() - flow.started > 30_000 || flow.steps >= 100)) flow = undefined;
+    if (flow && !(flow.scope.isConnected && canSave(flow.scope))) {
+      // Some sites open the settings as a separate panel beside the banner. Follow
+      // it only if it is the one cookie panel that appeared after our click.
+      const { openBefore } = flow;
+      const opened = preferencePanels(document).filter(panel => !openBefore.includes(panel));
+      if (opened.length === 1) flow.scope = opened[0];
+    }
+    if (flow && !flow.scope.isConnected) flow = undefined;
     if (flow) {
       const action = nextPreferenceAction(flow.scope);
       if (!action || hasAttempted(action.element, action.kind)) return false;
@@ -56,7 +64,7 @@ export function createRunner(document: Document) {
     const manage = findManageButtons(document).find(button => !hasAttempted(button, 'manage'));
     if (!manage) return false;
     // Keep a CMP-specific scope so another dialog can never inherit a save action.
-    flow = { scope: preferenceScope(manage), started: Date.now(), steps: 0 };
+    flow = { scope: preferenceScope(manage), openBefore: preferencePanels(document), started: Date.now(), steps: 0 };
     return click(manage, 'manage');
   }
 }

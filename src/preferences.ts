@@ -3,7 +3,7 @@ import { LABELS, PATTERNS } from './locales';
 import { ACTIONABLE, cookieContext, isAvailable, isVisible, labelOf } from './rules';
 import { normalize } from './text';
 
-const CONTROLS = 'input[type="checkbox"], [role="switch"], [role="checkbox"]';
+const CONTROLS = 'input[type="checkbox"], input[type="radio"], [role="switch"], [role="checkbox"]';
 const STABLE_ROOTS = '#onetrust-consent-sdk, #CybotCookiebotDialog, #didomi-host, #usercentrics-root, .fc-consent-root, .qc-cmp2-container';
 
 export function findManageButtons(document: Document): HTMLElement[] {
@@ -18,6 +18,33 @@ export function preferenceScope(button: HTMLElement): HTMLElement {
   return closestDeep(context, STABLE_ROOTS)
     || closestDeep(context, '[role="dialog"], [role="alertdialog"], dialog')
     || context;
+}
+
+function saveButtons(root: Document | HTMLElement): HTMLElement[] {
+  return queryAllDeep(root, ACTIONABLE)
+    .filter(button => LABELS.save.has(normalize(labelOf(button))) && isAvailable(button));
+}
+
+/** Every open cookie settings panel that has a save button. */
+export function preferencePanels(document: Document): HTMLElement[] {
+  return [...new Set(saveButtons(document).filter(cookieContext).map(preferenceScope))];
+}
+
+export function canSave(scope: HTMLElement): boolean {
+  return saveButtons(scope).length > 0;
+}
+
+/** Consent switches. A radio counts only when it is alone in its group and so acts as a switch. */
+function consentControls(scope: HTMLElement): HTMLElement[] {
+  const controls = queryAllDeep(scope, CONTROLS);
+  return controls.filter(control => {
+    if (!control.matches('input[type="radio"]')) return true;
+    const { name, form } = control as HTMLInputElement;
+    const root = control.getRootNode();
+    return !name || !controls.some(other => other !== control && other.matches('input[type="radio"]')
+      && (other as HTMLInputElement).name === name && (other as HTMLInputElement).form === form
+      && other.getRootNode() === root);
+  });
 }
 
 function controlTarget(control: HTMLElement): HTMLElement | null {
@@ -71,12 +98,11 @@ export type PreferenceAction = { element: HTMLElement; kind: 'disable' | 'save' 
 export function nextPreferenceAction(scope: HTMLElement): PreferenceAction | null {
   if (!scope.isConnected) return null;
   if (scope.matches('[aria-busy="true"]') || queryAllDeep(scope, '[aria-busy="true"]').some(isVisible)) return null;
-  const save = queryAllDeep(scope, ACTIONABLE)
-    .find(button => LABELS.save.has(normalize(labelOf(button))) && isAvailable(button));
+  const save = saveButtons(scope)[0];
   if (!save) return null;
   let visibleControls = 0;
   let next: HTMLElement | undefined;
-  for (const control of queryAllDeep(scope, CONTROLS)) {
+  for (const control of consentControls(scope)) {
     const target = controlTarget(control);
     if (!target) continue;
     visibleControls++;
