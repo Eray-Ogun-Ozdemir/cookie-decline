@@ -8,8 +8,11 @@ export const de: Locale = {
     'Nur erforderliche Cookies zulassen', 'Nur notwendige Cookies zulassen',
     'Nur erforderliche Cookies erlauben', 'Nur notwendige Cookies erlauben',
   ],
-  manage: ['Optionen verwalten', 'Einstellungen verwalten', 'Cookie-Einstellungen', 'Zu den Cookie-Einstellungen'],
-  save: ['Auswahl bestätigen', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen'],
+  manage: [
+    'Optionen verwalten', 'Einstellungen verwalten', 'Cookie-Einstellungen', 'Zu den Cookie-Einstellungen',
+    'Einstellungen',
+  ],
+  save: ['Auswahl bestätigen', 'Auswahl speichern', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen'],
   dismiss: ['Später', 'Jetzt nicht', 'Nein danke', 'Benachrichtigungen ablehnen'],
 
   cookie: /\bcookie\w*\b/,

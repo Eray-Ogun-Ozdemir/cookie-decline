@@ -9,8 +9,11 @@ export const en: Locale = {
     'Only allow necessary cookies', 'Allow only necessary cookies', 'Allow necessary cookies only',
     'Only allow essential cookies', 'Allow only essential cookies',
   ],
-  manage: ['Manage options', 'Manage preferences', 'Cookie settings'],
-  save: ['Save preferences', 'Save choices', 'Confirm choices', 'Confirm my choices', 'Allow selected cookies'],
+  manage: ['Manage options', 'Manage preferences', 'Cookie settings', 'Preferences', 'Cookie preferences'],
+  save: [
+    'Save preferences', 'Save my preferences', 'Save choices', 'Save my choice', 'Save my choices',
+    'Confirm choices', 'Confirm my choices', 'Allow selected cookies',
+  ],
   dismiss: ['Later', 'Not now', 'No thanks', 'Block notifications'],
 
   cookie: /\bcookie\w*\b/,
