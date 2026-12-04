@@ -161,7 +161,9 @@ try {
   // "localhost" is a different site from 127.0.0.1, but follows the page it is framed in.
   const otherSite = second.url.replace('127.0.0.1', 'localhost');
   const pausedFrame = await addFrame(page, 'paused-frame', otherSite);
-  await pausedFrame.locator('#show').click();
+  // This frame is from another site, so it runs in its own process. On CI a mouse
+  // click right after it loaded never reached it, so press the button from inside.
+  await pausedFrame.locator('#show').evaluate(button => button.click());
   await pausedFrame.locator('#result[data-choice]').waitFor();
   await page.waitForTimeout(600);
   assert.equal(await page.locator('#cookie-banner').isVisible(), true);
