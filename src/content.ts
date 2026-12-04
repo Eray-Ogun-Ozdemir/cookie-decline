@@ -1,10 +1,15 @@
 import { createRunner } from './runner';
+import { DEFAULT_SETTINGS, GET_SITE, pageSite, readPausedSites, type SiteReply } from './site';
 import { createPageWatcher } from './watcher';
 
 let disposed = false;
-let initializing = true;
-let updatedDuringInitialization = false;
 let storageChanges: typeof chrome.storage.onChanged | undefined;
+let messages: typeof chrome.runtime.onMessage | undefined;
+
+const site = pageSite(window);
+// Undefined until known. A change that arrives before the first read wins over it.
+let enabled: boolean | undefined;
+let paused: boolean | undefined;
 
 function extensionIsActive(): boolean {
   try {
@@ -29,26 +34,37 @@ function dispose() {
   watcher.stop();
   // Never look up chrome.storage during teardown: Chrome may have removed it.
   const changes = storageChanges;
+  const incoming = messages;
   storageChanges = undefined;
+  messages = undefined;
   try {
     changes?.removeListener(onStorageChange);
+    incoming?.removeListener(onMessage);
   } catch {
     // An invalidated Chrome event cannot be detached; local work is already stopped.
   }
 }
 
-function applyEnabled(value: boolean) {
-  if (disposed) return;
+function apply() {
+  if (disposed || enabled === undefined || paused === undefined) return;
   if (!extensionIsActive()) { dispose(); return; }
-  if (value) watcher.start();
+  const active = enabled && !paused;
+  if (active === watcher.active) return;
+  if (active) watcher.start();
   else watcher.stop();
 }
 
 function onStorageChange(changes: Record<string, chrome.storage.StorageChange>, area: string) {
   if (!extensionIsActive()) { dispose(); return; }
-  if (area !== 'local' || !Object.hasOwn(changes, 'enabled')) return;
-  if (initializing) updatedDuringInitialization = true;
-  applyEnabled(changes.enabled.newValue !== false);
+  if (area !== 'local') return;
+  if (Object.hasOwn(changes, 'enabled')) enabled = changes.enabled.newValue !== false;
+  if (Object.hasOwn(changes, 'pausedSites')) paused = readPausedSites(changes.pausedSites.newValue).includes(site);
+  apply();
+}
+
+// Lets the popup name the current site without a permission to read tabs.
+function onMessage(message: unknown, _sender: chrome.runtime.MessageSender, reply: (response: SiteReply) => void) {
+  if (message === GET_SITE) reply({ site });
 }
 
 if (extensionIsActive()) {
@@ -56,9 +72,15 @@ if (extensionIsActive()) {
     storageChanges = chrome.storage.onChanged;
     storageChanges.addListener(onStorageChange);
 
-    chrome.storage.local.get({ enabled: true }).then(settings => {
-      initializing = false;
-      if (!updatedDuringInitialization) applyEnabled(settings.enabled !== false);
+    if (window === window.top) {
+      messages = chrome.runtime.onMessage;
+      messages.addListener(onMessage);
+    }
+
+    chrome.storage.local.get(DEFAULT_SETTINGS).then(settings => {
+      enabled ??= settings.enabled !== false;
+      paused ??= readPausedSites(settings.pausedSites).includes(site);
+      apply();
     }).catch(dispose);
   } catch {
     dispose();

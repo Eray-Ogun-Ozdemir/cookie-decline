@@ -30,7 +30,7 @@ Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca, Türkçe, Frans
 - Bildirim izni pencerelerini **Daha Sonra**, **Not now** veya **Jetzt nicht** ile kapatır (Netmera dahil).
 - Sayfa yüklendikten sonra beliren pencereleri de yakalar ve eşleşen HTTP/HTTPS çerçevelerinde çalışır.
 - Usercentrics gibi platformların kullandığı açık Shadow DOM içinde de çalışır.
-- Tek tıkla tüm sitelerde durdurma/sürdürme anahtarı, kurulumsuz önizleme ve otomatik tarayıcı testleri içerir.
+- Tüm siteler için ve yalnızca açık olan site için ayrı durdurma/sürdürme anahtarları, kurulumsuz önizleme ve otomatik tarayıcı testleri içerir.
 
 ## Chrome'a kurulum
 
@@ -64,7 +64,7 @@ Yeni bir çerez arayüzü ya da dil eklemek için [CONTRIBUTING.md](CONTRIBUTING
 
 ## Gizlilik
 
-- `storage` izni yalnızca açık/kapalı tercihini cihazında saklar.
+- `storage` izni yalnızca açık/kapalı tercihini ve duraklattığın sitelerin adlarını cihazında saklar. Siteyi sürdürdüğünde adı silinir.
 - Eklentinin sunucusu, hesabı, telemetrisi ya da dışarıya veri gönderimi yoktur.
 - Gezinme geçmişi ve sayfa içeriği kaydedilmez ya da gönderilmez.
 

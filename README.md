@@ -34,7 +34,7 @@ The interface is in English. Consent detection supports **English, German, Turki
 - Dismisses supported website notification prompts using **Not now**, **Jetzt nicht**, or **Daha Sonra**, including Netmera's custom control inside a matching frame.
 - Detects consent interfaces that appear after the initial page load and runs in matching HTTP/HTTPS frames.
 - Works inside open Shadow DOM, as used by Usercentrics and other modern consent platforms.
-- Includes a global on/off switch, an install-free preview, and automated browser tests.
+- Includes a global on/off switch, a switch for the current website, an install-free preview, and automated browser tests.
 
 ## How it works
 
@@ -95,7 +95,9 @@ Download the latest `cookie-decline-vX.Y.Z.zip` from [Releases](https://github.c
 4. Click **Load unpacked** and select the unzipped folder or this project's **dist** folder.
 5. Pin **Cookie Decline** to the toolbar and reload any websites that were already open.
 
-The extension is enabled by default. The popup switch pauses or resumes automation across all sites, including open pages with an active content script.
+The extension is enabled by default. The main popup switch pauses or resumes automation across all sites, including open pages with an active content script.
+
+The second switch pauses only the website in the current tab, including consent frames embedded in it. `www.example.com` and `example.com` count as one site; other subdomains, such as `shop.example.com`, are separate. The switch is unavailable on Chrome's own pages and on tabs that need a reload after installation.
 
 ## Test the installed extension
 
@@ -148,7 +150,7 @@ Then run:
 npm run test:browser
 ```
 
-The suite loads the extension into a separate temporary Chromium profile. It checks the three demo languages, multi-step preferences, stacked prompts, delayed banners, the popup switch, matching frames, unrelated controls, and stale-script cleanup after an extension reload. Screenshots are written to `.test-output`.
+The suite loads the extension into a separate temporary Chromium profile. It checks the three demo languages, multi-step preferences, stacked prompts, delayed banners, the popup switches, matching frames, unrelated controls, and stale-script cleanup after an extension reload. Screenshots are written to `.test-output`.
 
 The setup follows Playwright's [Chrome extension testing guide](https://playwright.dev/docs/chrome-extensions).
 
@@ -164,9 +166,10 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 
 ## Privacy and permissions
 
-- The `storage` permission stores the global on/off preference on your device.
+- The `storage` permission stores the global on/off preference and the names of websites you pause on your device. Resuming a website removes its name.
 - Content scripts run on HTTP/HTTPS pages to inspect consent interfaces and operate supported controls. Chrome may describe this as access to website data.
 - The extension has no backend, account requirement, AI API integration, telemetry, or outbound data reporting.
+- The popup asks the open page's content script for the site name, so the extension needs no `tabs` or `activeTab` permission.
 - Browsing history and page content are not recorded or sent to a server by the extension.
 
 ## Current limitations
@@ -194,6 +197,7 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 | `src/notifications.ts` | Website notification prompt dismissal. |
 | `src/watcher.ts` | Page observation and scan scheduling, shared by the extension and the preview. |
 | `src/content.ts` | Settings updates and extension lifecycle handling. |
+| `src/site.ts` | Site names, paused sites, and settings defaults, shared by the content script and the popup. |
 | `src/popup.ts`, `public/popup.*` | The extension popup. |
 | `src/preview.ts` | The install-free preview adapter. |
 | `public/manifest.json` | Chrome extension configuration. |
