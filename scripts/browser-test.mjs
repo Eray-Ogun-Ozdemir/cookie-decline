@@ -62,6 +62,7 @@ try {
     args: [`--disable-extensions-except=${pathToExtension}`, `--load-extension=${pathToExtension}`],
     viewport: { width: 1200, height: 850 },
   });
+  await context.tracing.start({ screenshots: true, snapshots: true });
   context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
   const popup = await context.newPage();
   await popup.goto(`chrome-extension://${extensionId}/popup.html`);
@@ -218,6 +219,13 @@ try {
   // Check stale-script cleanup here; fresh injection is covered by the page reload above.
   console.log('PASS: stale content script stopped without errors after extension reload.');
   console.log('Browser checks passed. Screenshots: .test-output/popup.png and .test-output/demo.png');
+} catch (error) {
+  // CI uploads .test-output, so a failure there can be inspected afterwards.
+  await context?.tracing.stop({ path: join(output, 'failure-trace.zip') }).catch(() => {});
+  for (const [index, page] of (context?.pages() ?? []).entries()) {
+    await page.screenshot({ path: join(output, `failure-${index}.png`), timeout: 5000 }).catch(() => {});
+  }
+  throw error;
 } finally {
   await context?.close();
   await Promise.all([new Promise(resolve => first.server.close(resolve)), new Promise(resolve => second.server.close(resolve))]);
