@@ -14,6 +14,7 @@ export const tr: Locale = {
     'Seçenekleri yönetin', 'Seçenekleri yönet', 'Tercihleri yönet', 'Tercihleri yönetin',
     'Çerez ayarları', 'Çerez ayarlarına git', 'Tercihler', 'Çerez tercihleri',
   ],
+  moreOptions: ['Daha fazla seçenek', 'Diğer seçenekler'],
   save: [
     'Tercihleri kaydet', 'Tercihlerimi kaydet', 'Ayarları kaydet', 'Seçimleri onayla',
     'Seçimlerimi onayla', 'Seçenekleri onayla', 'Seçenekleri onaylayın', 'Kaydet ve çık',

@@ -42,4 +42,5 @@ jobs:
         with:
           name: browser-test-screenshots
           path: .test-output/
+          include-hidden-files: true
           if-no-files-found: ignore

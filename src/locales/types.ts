@@ -12,6 +12,8 @@ export type Locale = {
   reject: string[];
   /** Buttons that open the detailed cookie settings. */
   manage: string[];
+  /** Like `manage`, but also common on ordinary menus, so extra checks apply. */
+  moreOptions: string[];
   /** Buttons that save the current selection. Never an "accept all" button. */
   save: string[];
   /** Buttons that dismiss a website's notification prompt. */

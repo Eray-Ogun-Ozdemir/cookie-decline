@@ -16,6 +16,7 @@ export const nl: Locale = {
     'Cookie instellingen', 'Cookievoorkeuren', 'Naar de cookie-instellingen', 'Voorkeuren', 'Instellingen',
     'Voorkeuren aanpassen', 'Aanpassen',
   ],
+  moreOptions: ['Meer opties'],
   save: [
     'Voorkeuren opslaan', 'Mijn voorkeuren opslaan', 'Instellingen opslaan', 'Selectie opslaan', 'Keuzes opslaan',
     'Mijn keuze opslaan', 'Mijn keuzes opslaan', 'Opslaan en afsluiten', 'Mijn keuzes bevestigen',

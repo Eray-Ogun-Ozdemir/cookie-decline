@@ -39,6 +39,19 @@ async function serve() {
   return { server, url: `http://127.0.0.1:${server.address().port}` };
 }
 
+/** Add a frame and wait until it has loaded, so its buttons already work when clicked. */
+async function addFrame(page, id, url) {
+  await page.evaluate(({ id, url }) => new Promise(resolve => {
+    const frame = document.createElement('iframe');
+    frame.src = url;
+    frame.id = id;
+    frame.style.cssText = 'width:700px;height:600px';
+    frame.addEventListener('load', resolve, { once: true });
+    document.body.append(frame);
+  }), { id, url });
+  return page.frameLocator(`#${id}`);
+}
+
 const first = await serve();
 const second = await serve();
 let context;
@@ -49,6 +62,7 @@ try {
     args: [`--disable-extensions-except=${pathToExtension}`, `--load-extension=${pathToExtension}`],
     viewport: { width: 1200, height: 850 },
   });
+  await context.tracing.start({ screenshots: true, snapshots: true });
   context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
   const popup = await context.newPage();
   await popup.goto(`chrome-extension://${extensionId}/popup.html`);
@@ -56,9 +70,9 @@ try {
   assert.equal(await popup.locator('#enabled').isChecked(), true);
   const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(await popup.locator('#version').textContent(), `v${version}`);
-  await popup.locator('.brand-mark').evaluate(image => image.decode());
-  await popup.setViewportSize({ width: 360, height: 580 });
-  await popup.locator('body').screenshot({ path: join(output, 'popup.png') });
+  // The popup is open as a tab here, so the active tab is the popup itself.
+  assert.equal(await popup.locator('#site-enabled').isDisabled(), true);
+  assert.equal(await popup.locator('#site-name').textContent(), 'This page');
 
   const page = await context.newPage();
   await page.goto(first.url);
@@ -116,14 +130,64 @@ try {
   await page.waitForFunction(() => document.querySelector('#result').dataset.choice === 'rejected');
   console.log('PASS: popup switch applied to the open page.');
 
-  await page.evaluate(url => {
-    const frame = document.createElement('iframe');
-    frame.src = url;
-    frame.id = 'cross-origin-test';
-    frame.style.cssText = 'width:700px;height:600px';
-    document.body.append(frame);
-  }, second.url);
-  const frame = page.frameLocator('#cross-origin-test');
+  // A toolbar popup sees the website as the active tab. Make the popup's tab
+  // query return the tab whose content script answers; the rest is real.
+  await popup.addInitScript(() => {
+    const query = chrome.tabs.query.bind(chrome.tabs);
+    chrome.tabs.query = async () => {
+      for (const tab of await query({})) {
+        const reply = await chrome.tabs.sendMessage(tab.id, 'get-site', { frameId: 0 }).catch(() => undefined);
+        if (reply?.site === '127.0.0.1') return [tab];
+      }
+      return [];
+    };
+  });
+  await popup.reload();
+  await popup.waitForFunction(() => !document.querySelector('#site-enabled').disabled);
+  assert.equal(await popup.locator('#site-name').textContent(), '127.0.0.1');
+  assert.equal(await popup.locator('#site-enabled').isChecked(), true);
+  await popup.bringToFront();
+  await popup.setViewportSize({ width: 360, height: 600 });
+  await popup.locator('.brand-mark').evaluate(image => image.decode());
+  // Show a typical address instead of the test server's.
+  await popup.locator('#site-name').evaluate(element => { element.textContent = 'example.com'; });
+  await popup.locator('body').screenshot({ path: join(output, 'popup.png') });
+  assert.ok(await popup.evaluate(() => document.documentElement.scrollHeight) <= 600, 'popup exceeds Chrome\'s 600px limit');
+
+  await popup.locator('#site-enabled').uncheck();
+  await popup.waitForFunction(() => document.querySelector('#site-status').textContent === 'Paused on this site');
+  await page.bringToFront();
+  await page.click('#show');
+  // "localhost" is a different site from 127.0.0.1, but follows the page it is framed in.
+  const otherSite = second.url.replace('127.0.0.1', 'localhost');
+  const pausedFrame = await addFrame(page, 'paused-frame', otherSite);
+  // This frame is from another site, so it runs in its own process. On CI a mouse
+  // click right after it loaded never reached it, so press the button from inside.
+  await pausedFrame.locator('#show').evaluate(button => button.click());
+  await pausedFrame.locator('#result[data-choice]').waitFor();
+  await page.waitForTimeout(600);
+  assert.equal(await page.locator('#cookie-banner').isVisible(), true);
+  assert.equal(await pausedFrame.locator('#result').getAttribute('data-choice'), 'pending');
+  assert.equal(await pausedFrame.locator('#cookie-banner').isVisible(), true);
+  const other = await context.newPage();
+  await other.goto(otherSite);
+  await other.click('#show');
+  await other.waitForFunction(() => document.querySelector('#result').dataset.choice === 'rejected');
+  await other.close();
+  console.log('PASS: one site paused, including its frames; another site still handled.');
+
+  await popup.bringToFront();
+  await popup.reload();
+  await popup.waitForFunction(() => !document.querySelector('#site-enabled').disabled);
+  assert.equal(await popup.locator('#site-enabled').isChecked(), false);
+  await popup.locator('#site-enabled').check();
+  await page.bringToFront();
+  await page.waitForFunction(() => document.querySelector('#result').dataset.choice === 'rejected');
+  await pausedFrame.locator('#result[data-choice="rejected"]').waitFor();
+  await page.evaluate(() => document.querySelector('#paused-frame').remove());
+  console.log('PASS: resumed site applied to the open page and its frame.');
+
+  const frame = await addFrame(page, 'cross-origin-test', second.url);
   await frame.locator('#show').click();
   await frame.locator('#result[data-choice="rejected"]').waitFor();
   console.log('PASS: cookie banner declined inside a cross-origin frame.');
@@ -157,6 +221,13 @@ try {
   // Check stale-script cleanup here; fresh injection is covered by the page reload above.
   console.log('PASS: stale content script stopped without errors after extension reload.');
   console.log('Browser checks passed. Screenshots: .test-output/popup.png and .test-output/demo.png');
+} catch (error) {
+  // CI uploads .test-output, so a failure there can be inspected afterwards.
+  await context?.tracing.stop({ path: join(output, 'failure-trace.zip') }).catch(() => {});
+  for (const [index, page] of (context?.pages() ?? []).entries()) {
+    await page.screenshot({ path: join(output, `failure-${index}.png`), timeout: 5000 }).catch(() => {});
+  }
+  throw error;
 } finally {
   await context?.close();
   await Promise.all([new Promise(resolve => first.server.close(resolve)), new Promise(resolve => second.server.close(resolve))]);

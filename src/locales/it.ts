@@ -16,6 +16,7 @@ export const it: Locale = {
     'Gestisci i cookie', 'Preferenze', 'Preferenze cookie', 'Impostazioni cookie', 'Impostazioni dei cookie',
     'Vai alle impostazioni dei cookie', 'Configura i cookie', 'Personalizza',
   ],
+  moreOptions: ['Più opzioni', 'Altre opzioni'],
   save: [
     'Salva preferenze', 'Salva le preferenze', 'Salva le mie preferenze', 'Salva impostazioni', 'Salva selezione',
     'Salva ed esci', 'Conferma le mie scelte', 'Conferma scelte', 'Conferma le scelte', 'Conferma selezione',

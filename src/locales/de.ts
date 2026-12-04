@@ -12,7 +12,8 @@ export const de: Locale = {
     'Optionen verwalten', 'Einstellungen verwalten', 'Cookie-Einstellungen', 'Zu den Cookie-Einstellungen',
     'Einstellungen',
   ],
-  save: ['Auswahl bestätigen', 'Auswahl speichern', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen'],
+  moreOptions: ['Mehr Optionen', 'Weitere Optionen'],
+  save: ['Auswahl bestätigen', 'Auswahl speichern', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen', 'Speichern & beenden', 'Speichern und beenden'],
   dismiss: ['Später', 'Jetzt nicht', 'Nein danke', 'Benachrichtigungen ablehnen'],
 
   cookie: /\bcookie\w*\b/,
