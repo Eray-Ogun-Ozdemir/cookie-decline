@@ -17,6 +17,7 @@ export const pl: Locale = {
     'Ustawienia cookies', 'Zmień ustawienia cookies', 'Przejdź do ustawień cookie', 'Ustawienia zaawansowane',
     'Ustawienia', 'Preferencje', 'Dostosuj', 'Dostosuj zgody',
   ],
+  moreOptions: ['Więcej opcji'],
   save: [
     'Zapisz preferencje', 'Zapisz moje preferencje', 'Zapisz ustawienia', 'Zapisz wybór', 'Zapisz mój wybór',
     'Zapisz moje wybory', 'Zapisz i wyjdź', 'Potwierdź moje wybory', 'Potwierdź wybór', 'Potwierdź wybory',

@@ -19,6 +19,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - A popup switch that pauses automation on the current website only, including consent frames embedded in it. Paused site names stay on the device, and no new permission is needed.
 - Support for consent interfaces inside open Shadow DOM (such as Usercentrics): rules search and walk through open shadow roots, and the page watcher observes them.
 - Cookie settings that open in a separate panel beside the banner, and categories shown as single radio buttons (enroutejewelry.com). "Preferences" and "Save my choice" are recognized, with German and Turkish equivalents.
+- "More options" opens the cookie settings in all 8 languages when it is written on a button in a consent interface. Icon and dropdown menus with the same name are left alone. "Save & exit" is recognized in English and German.
 - French, Spanish, Italian, Dutch, and Polish consent interfaces, settings screens, and notification prompts.
 - English "Performance", "Targeting", "Preferences", and "Social media" switches are recognized as optional.
 - A **Shadow DOM banner** demo and browser test.

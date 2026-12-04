@@ -27,6 +27,7 @@ function pattern(key: Keys<RegExp>): RegExp {
 export const LABELS = {
   reject: labels('reject'),
   manage: labels('manage'),
+  moreOptions: labels('moreOptions'),
   save: labels('save'),
   dismiss: labels('dismiss'),
 };

@@ -15,6 +15,7 @@ export const es: Locale = {
     'Gestionar opciones', 'Gestionar preferencias', 'Gestionar cookies', 'Administrar opciones', 'Administrar preferencias',
     'Preferencias', 'Preferencias de cookies', 'Personalizar',
   ],
+  moreOptions: ['Más opciones'],
   save: [
     'Guardar preferencias', 'Guardar mis preferencias', 'Guardar configuración', 'Guardar selección',
     'Guardar ajustes', 'Guardar y salir', 'Confirmar mis preferencias', 'Confirmar mis elecciones',

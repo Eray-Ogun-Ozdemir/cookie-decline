@@ -7,8 +7,20 @@ const CONTROLS = 'input[type="checkbox"], input[type="radio"], [role="switch"], 
 const STABLE_ROOTS = '#onetrust-consent-sdk, #CybotCookiebotDialog, #didomi-host, #usercentrics-root, .fc-consent-root, .qc-cmp2-container';
 
 export function findManageButtons(document: Document): HTMLElement[] {
-  return queryAllDeep(document, ACTIONABLE)
-    .filter(button => LABELS.manage.has(normalize(labelOf(button))) && isAvailable(button) && cookieContext(button));
+  const buttons = queryAllDeep(document, ACTIONABLE);
+  // A button that names the cookie settings goes before a general "More options".
+  return [
+    ...buttons.filter(button => LABELS.manage.has(normalize(labelOf(button)))),
+    ...buttons.filter(isMoreOptions),
+  ].filter(button => isAvailable(button) && cookieContext(button));
+}
+
+/** "More options" written on the button. Icon and dropdown menus use the same name and are left alone. */
+function isMoreOptions(button: HTMLElement): boolean {
+  if (!LABELS.moreOptions.has(normalize(labelOf(button)))) return false;
+  const text = button.tagName === 'INPUT' ? (button as HTMLInputElement).value : button.textContent || '';
+  const popup = button.getAttribute('aria-haspopup');
+  return LABELS.moreOptions.has(normalize(text)) && (!popup || popup === 'false' || popup === 'dialog');
 }
 
 export function preferenceScope(button: HTMLElement): HTMLElement {

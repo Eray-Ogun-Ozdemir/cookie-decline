@@ -10,9 +10,11 @@ export const en: Locale = {
     'Only allow essential cookies', 'Allow only essential cookies',
   ],
   manage: ['Manage options', 'Manage preferences', 'Cookie settings', 'Preferences', 'Cookie preferences'],
+  moreOptions: ['More options', 'More choices'],
   save: [
     'Save preferences', 'Save my preferences', 'Save choices', 'Save my choice', 'Save my choices',
     'Confirm choices', 'Confirm my choices', 'Allow selected cookies',
+    'Save & exit', 'Save and exit',
   ],
   dismiss: ['Later', 'Not now', 'No thanks', 'Block notifications'],
 
