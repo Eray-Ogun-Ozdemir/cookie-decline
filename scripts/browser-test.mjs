@@ -39,6 +39,19 @@ async function serve() {
   return { server, url: `http://127.0.0.1:${server.address().port}` };
 }
 
+/** Add a frame and wait until it has loaded, so its buttons already work when clicked. */
+async function addFrame(page, id, url) {
+  await page.evaluate(({ id, url }) => new Promise(resolve => {
+    const frame = document.createElement('iframe');
+    frame.src = url;
+    frame.id = id;
+    frame.style.cssText = 'width:700px;height:600px';
+    frame.addEventListener('load', resolve, { once: true });
+    document.body.append(frame);
+  }), { id, url });
+  return page.frameLocator(`#${id}`);
+}
+
 const first = await serve();
 const second = await serve();
 let context;
@@ -146,17 +159,12 @@ try {
   await page.click('#show');
   // "localhost" is a different site from 127.0.0.1, but follows the page it is framed in.
   const otherSite = second.url.replace('127.0.0.1', 'localhost');
-  await page.evaluate(url => {
-    const frame = document.createElement('iframe');
-    frame.src = url;
-    frame.id = 'paused-frame';
-    frame.style.cssText = 'width:700px;height:600px';
-    document.body.append(frame);
-  }, otherSite);
-  const pausedFrame = page.frameLocator('#paused-frame');
+  const pausedFrame = await addFrame(page, 'paused-frame', otherSite);
   await pausedFrame.locator('#show').click();
+  await pausedFrame.locator('#result[data-choice]').waitFor();
   await page.waitForTimeout(600);
   assert.equal(await page.locator('#cookie-banner').isVisible(), true);
+  assert.equal(await pausedFrame.locator('#result').getAttribute('data-choice'), 'pending');
   assert.equal(await pausedFrame.locator('#cookie-banner').isVisible(), true);
   const other = await context.newPage();
   await other.goto(otherSite);
@@ -176,14 +184,7 @@ try {
   await page.evaluate(() => document.querySelector('#paused-frame').remove());
   console.log('PASS: resumed site applied to the open page and its frame.');
 
-  await page.evaluate(url => {
-    const frame = document.createElement('iframe');
-    frame.src = url;
-    frame.id = 'cross-origin-test';
-    frame.style.cssText = 'width:700px;height:600px';
-    document.body.append(frame);
-  }, second.url);
-  const frame = page.frameLocator('#cross-origin-test');
+  const frame = await addFrame(page, 'cross-origin-test', second.url);
   await frame.locator('#show').click();
   await frame.locator('#result[data-choice="rejected"]').waitFor();
   console.log('PASS: cookie banner declined inside a cross-origin frame.');
