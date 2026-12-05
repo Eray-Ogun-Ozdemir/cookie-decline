@@ -1,5 +1,6 @@
 import { closestDeep, parentOf, queryAllDeep } from './dom';
 import { LABELS, PATTERNS } from './locales';
+import { PLATFORM_MANAGE, STRICT_MANAGE_CONTAINERS } from './platforms';
 import { ACTIONABLE, cookieContext, isAvailable, isVisible, labelOf } from './rules';
 import { normalize } from './text';
 
@@ -10,9 +11,14 @@ export function findManageButtons(document: Document): HTMLElement[] {
   const buttons = queryAllDeep(document, ACTIONABLE);
   // A button that names the cookie settings goes before a general "More options".
   return [
-    ...buttons.filter(button => LABELS.manage.has(normalize(labelOf(button)))),
-    ...buttons.filter(isMoreOptions),
+    ...buttons.filter(button => isPlatformManage(button)
+      || (LABELS.manage.has(normalize(labelOf(button))) && !closestDeep(button, STRICT_MANAGE_CONTAINERS))),
+    ...buttons.filter(button => isMoreOptions(button) && !closestDeep(button, STRICT_MANAGE_CONTAINERS)),
   ].filter(button => isAvailable(button) && cookieContext(button));
+}
+
+function isPlatformManage(button: HTMLElement): boolean {
+  return button.matches(PLATFORM_MANAGE) && LABELS.platformManage.has(normalize(labelOf(button)));
 }
 
 /** "More options" written on the button. Icon and dropdown menus use the same name and are left alone. */

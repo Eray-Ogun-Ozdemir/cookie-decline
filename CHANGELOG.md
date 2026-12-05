@@ -14,8 +14,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 - Consent switches labeled "Non-necessary", "Not required", "Nicht erforderliche", or "Gerekli değil" were mistaken for necessary cookies and left on. They are now switched off before saving.
+- A lone "Cookie preferences" link in a page footer (samsung.com, poste.it) was mistaken for a consent banner, so the settings opened on their own. The settings of a banner that was just declined also stay shut while it closes.
+- Buttons inside an overlay that switches pointer events off for itself but not for its dialog (iubenda) were treated as unclickable.
 
 ### Added
+- Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, and Borlabs consent interfaces, each checked on live sites. Short labels such as "Deny", "Ablehnen", and "Reddet" now count, but only on the platform's own reject button. On "accept or subscribe" pages nothing is clicked.
+- "Functional", "Experience", and "Measurement" switches are recognized as optional, with equivalents in the other languages.
 - A popup switch that pauses automation on the current website only, including consent frames embedded in it. Paused site names stay on the device, and no new permission is needed.
 - Support for consent interfaces inside open Shadow DOM (such as Usercentrics): rules search and walk through open shadow roots, and the page watcher observes them.
 - Cookie settings that open in a separate panel beside the banner, and categories shown as single radio buttons (enroutejewelry.com). "Preferences" and "Save my choice" are recognized, with German and Turkish equivalents.

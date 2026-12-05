@@ -24,9 +24,10 @@ Use the **Website not supported** issue template. Include the URL, the exact but
 ## Adding a consent interface
 
 1. Add missing button labels to the matching file in `src/locales/`. Contextual checks belong in `src/rules.ts` (direct rejection), `src/preferences.ts` (multi-step settings), or `src/notifications.ts` (notification prompts).
-2. Add tests in `tests/` for **both** the intended action **and** similar-looking unrelated controls. The extension must never click a "Reject all" button outside a consent interface.
-3. Prefer exact labels and known containers over broad text matching.
-4. Run `npm run check` and, for page behavior changes, `npm run test:browser`.
+2. If the website uses a consent platform, add the platform's container and its own reject button to `src/platforms.ts`. Short labels such as "Deny" belong in `platformReject`, which counts only on those buttons.
+3. Add tests in `tests/` for **both** the intended action **and** similar-looking unrelated controls. The extension must never click a "Reject all" button outside a consent interface.
+4. Prefer exact labels and known containers over broad text matching.
+5. Run `npm run check` and, for page behavior changes, `npm run test:browser`.
 
 ## Safety principles
 

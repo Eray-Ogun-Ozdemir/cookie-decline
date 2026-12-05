@@ -29,6 +29,7 @@ Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca, Türkçe, Frans
 - Google Funding Choices onay kontrollerini destekler.
 - Bildirim izni pencerelerini **Daha Sonra**, **Not now** veya **Jetzt nicht** ile kapatır (Netmera dahil).
 - Sayfa yüklendikten sonra beliren pencereleri de yakalar ve eşleşen HTTP/HTTPS çerçevelerinde çalışır.
+- Yaygın onay platformlarını yapısından tanır: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda ve Borlabs. "Kabul et ya da abone ol" sayfalarında kararı sana bırakır.
 - Usercentrics gibi platformların kullandığı açık Shadow DOM içinde de çalışır.
 - Tüm siteler için ve yalnızca açık olan site için ayrı durdurma/sürdürme anahtarları, kurulumsuz önizleme ve otomatik tarayıcı testleri içerir.
 

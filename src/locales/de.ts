@@ -7,13 +7,16 @@ export const de: Locale = {
     'Nur notwendige Cookies verwenden', 'Ohne Zustimmung fortfahren',
     'Nur erforderliche Cookies zulassen', 'Nur notwendige Cookies zulassen',
     'Nur erforderliche Cookies erlauben', 'Nur notwendige Cookies erlauben',
+    'Optionale ablehnen', 'Nur erforderliche', 'Nur essenzielle Cookies akzeptieren',
   ],
+  platformReject: ['Ablehnen', 'Verweigern', 'Nicht akzeptieren'],
   manage: [
     'Optionen verwalten', 'Einstellungen verwalten', 'Cookie-Einstellungen', 'Zu den Cookie-Einstellungen',
     'Einstellungen',
   ],
+  platformManage: ['Anpassen', 'Einstellungen ansehen', 'Einstellungen anzeigen', 'Mehr erfahren und anpassen', 'Einstellungen oder ablehnen'],
   moreOptions: ['Mehr Optionen', 'Weitere Optionen'],
-  save: ['Auswahl bestätigen', 'Auswahl speichern', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen', 'Speichern & beenden', 'Speichern und beenden'],
+  save: ['Auswahl bestätigen', 'Auswahl speichern', 'Einstellungen speichern', 'Ausgewählte Cookies zulassen', 'Speichern & beenden', 'Speichern und beenden', 'Speichern und weitersurfen', 'Speichern und fortfahren', 'Einstellungen speichern & schließen'],
   dismiss: ['Später', 'Jetzt nicht', 'Nein danke', 'Benachrichtigungen ablehnen'],
 
   cookie: /\bcookie\w*\b/,
@@ -23,5 +26,5 @@ export const de: Locale = {
   optOut: /nicht verkaufen/,
   nonEssential: /\bnicht\W((unbedingt|zwingend|technisch) )?(notwendig|erforderlich|essenziell|essentiell)/,
   necessary: /\b(notwendig\w*|erforderlich\w*)\b/,
-  optional: /marketing|statistik|funktional|berechtigte/,
+  optional: /marketing|statistik|funktional|berechtigte|nutzererfahrung|messung/,
 };

@@ -5,7 +5,7 @@ import { LABELS, LOCALES, PATTERNS } from '../src/locales';
 import type { Locale } from '../src/locales/types';
 import { normalize } from '../src/text';
 
-const LABEL_KEYS = ['reject', 'manage', 'moreOptions', 'save', 'dismiss'] as const;
+const LABEL_KEYS = ['reject', 'platformReject', 'manage', 'platformManage', 'moreOptions', 'save', 'dismiss'] as const;
 const PATTERN_KEYS = ['cookie', 'notification', 'permission', 'optOut', 'nonEssential', 'necessary', 'optional'] as const;
 
 test('every locale file is registered', () => {

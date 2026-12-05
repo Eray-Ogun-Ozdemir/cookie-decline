@@ -15,11 +15,15 @@ export function createRunner(document: Document) {
     return attempted.get(element)?.has(kind) || false;
   }
 
-  function click(element: HTMLElement, kind: string): boolean {
-    if (hasAttempted(element, kind)) return false;
+  function markAttempted(element: HTMLElement, kind: string) {
     const kinds = attempted.get(element) || new Set<string>();
     kinds.add(kind);
     attempted.set(element, kinds);
+  }
+
+  function click(element: HTMLElement, kind: string): boolean {
+    if (hasAttempted(element, kind)) return false;
+    markAttempted(element, kind);
     element.click();
     return true;
   }
@@ -41,6 +45,11 @@ export function createRunner(document: Document) {
     const reject = findRejectButtons(document).find(button => !hasAttempted(button, 'reject'));
     if (reject) {
       if (flow && containsDeep(flow.scope, reject)) flow = undefined;
+      // A banner can stay visible while it closes. Do not open its settings then.
+      const scope = preferenceScope(reject);
+      for (const manage of findManageButtons(document)) {
+        if (containsDeep(scope, manage)) markAttempted(manage, 'manage');
+      }
       return click(reject, 'reject');
     }
 
