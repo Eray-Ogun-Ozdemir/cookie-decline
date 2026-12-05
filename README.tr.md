@@ -31,6 +31,7 @@ Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca, Türkçe, Frans
 - Sayfa yüklendikten sonra beliren pencereleri de yakalar ve eşleşen HTTP/HTTPS çerçevelerinde çalışır.
 - Yaygın onay platformlarını yapısından tanır: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda ve Borlabs. "Kabul et ya da abone ol" sayfalarında kararı sana bırakır.
 - Usercentrics gibi platformların kullandığı açık Shadow DOM içinde de çalışır.
+- Kaç isteği reddettiğini gösterir: açık sayfa için araç çubuğundaki simgede bir rozet, açılır pencerede de bu sayfadaki ve toplam sayı.
 - Tüm siteler için ve yalnızca açık olan site için ayrı durdurma/sürdürme anahtarları, kurulumsuz önizleme ve otomatik tarayıcı testleri içerir.
 
 ## Chrome'a kurulum
@@ -65,7 +66,7 @@ Yeni bir çerez arayüzü ya da dil eklemek için [CONTRIBUTING.md](CONTRIBUTING
 
 ## Gizlilik
 
-- `storage` izni yalnızca açık/kapalı tercihini ve duraklattığın sitelerin adlarını cihazında saklar. Siteyi sürdürdüğünde adı silinir.
+- `storage` izni yalnızca açık/kapalı tercihini, duraklattığın sitelerin adlarını ve reddedilen isteklerin sayısını cihazında saklar. Siteyi sürdürdüğünde adı silinir. Açık sayfanın sayısı sekme başka bir sayfaya geçene ya da kapanana kadar tutulur; toplamda yalnızca bir sayı vardır, nereden geldiği saklanmaz.
 - Eklentinin sunucusu, hesabı, telemetrisi ya da dışarıya veri gönderimi yoktur.
 - Gezinme geçmişi ve sayfa içeriği kaydedilmez ya da gönderilmez.
 
