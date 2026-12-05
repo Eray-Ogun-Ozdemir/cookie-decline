@@ -5,8 +5,16 @@ import { canSave, findManageButtons, nextPreferenceAction, preferencePanels, pre
 
 export type Runner = ReturnType<typeof createRunner>;
 
+export type RunnerOptions = {
+  /** Called after a click that declines a prompt: a reject, a save after switching options off, or a dismissal. */
+  onDecline?: () => void;
+};
+
+/** Actions that finish a prompt. Opening settings and switching an option off are steps on the way. */
+const DECLINING = new Set(['reject', 'save', 'dismiss']);
+
 /** Click at most once per element, even if a site's banner does not disappear. */
-export function createRunner(document: Document) {
+export function createRunner(document: Document, options: RunnerOptions = {}) {
   let enabled = false;
   const attempted = new WeakMap<HTMLElement, Set<string>>();
   let flow: { scope: HTMLElement; openBefore: HTMLElement[]; started: number; steps: number } | undefined;
@@ -25,6 +33,7 @@ export function createRunner(document: Document) {
     if (hasAttempted(element, kind)) return false;
     markAttempted(element, kind);
     element.click();
+    if (DECLINING.has(kind)) options.onDecline?.();
     return true;
   }
 

@@ -1,5 +1,6 @@
 import { createRunner } from './runner';
 import { DEFAULT_SETTINGS, GET_SITE, pageSite, readPausedSites, type SiteReply } from './site';
+import { DECLINED } from './stats';
 import { createPageWatcher } from './watcher';
 
 let disposed = false;
@@ -23,10 +24,20 @@ function extensionIsActive(): boolean {
 
 // An extension reload invalidates old content scripts; the watcher checks this
 // before every scan so a stale script stops clicking.
-const watcher = createPageWatcher(document, createRunner(document), {
+const watcher = createPageWatcher(document, createRunner(document, { onDecline: reportDecline }), {
   isAlive: extensionIsActive,
   onDead: dispose,
 });
+
+/** Lets the service worker count the decline and update the toolbar badge. */
+function reportDecline() {
+  if (!extensionIsActive()) return;
+  try {
+    chrome.runtime.sendMessage(DECLINED).catch(() => undefined);
+  } catch {
+    // The extension went away between the check and the call.
+  }
+}
 
 function dispose() {
   if (disposed) return;

@@ -52,6 +52,31 @@ async function addFrame(page, id, url) {
   return page.frameLocator(`#${id}`);
 }
 
+/** Counts kept by the service worker: per tab (with its badge) and in total. */
+async function declineCounts(context) {
+  const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
+  return worker.evaluate(async () => {
+    const tabs = {};
+    for (const [key, count] of Object.entries(await chrome.storage.session.get(null))) {
+      const tabId = Number(key.replace('tab-', ''));
+      tabs[tabId] = { count, badge: await chrome.action.getBadgeText({ tabId }) };
+    }
+    const { declinedTotal } = await chrome.storage.local.get('declinedTotal');
+    return { tabs: Object.values(tabs), total: declinedTotal };
+  });
+}
+
+/** The worker counts after the click, so wait for it briefly. */
+async function expectCounts(context, expected) {
+  let actual;
+  for (let i = 0; i < 20; i++) {
+    actual = await declineCounts(context);
+    if (JSON.stringify(actual) === JSON.stringify(expected)) return;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  assert.deepEqual(actual, expected);
+}
+
 const first = await serve();
 const second = await serve();
 let context;
@@ -146,6 +171,16 @@ try {
   await popup.waitForFunction(() => !document.querySelector('#site-enabled').disabled);
   assert.equal(await popup.locator('#site-name').textContent(), '127.0.0.1');
   assert.equal(await popup.locator('#site-enabled').isChecked(), true);
+  {
+    const { tabs, total } = await declineCounts(context);
+    assert.equal(tabs.length, 1);
+    assert.ok(tabs[0].count > 0);
+    assert.equal(tabs[0].badge, String(tabs[0].count));
+    assert.equal(total, tabs[0].count);
+    assert.equal(await popup.locator('#page-count').textContent(), String(tabs[0].count));
+    assert.equal(await popup.locator('#total-count').textContent(), String(total));
+    console.log(`PASS: toolbar badge and popup show ${total} declined prompts.`);
+  }
   await popup.bringToFront();
   await popup.setViewportSize({ width: 360, height: 600 });
   await popup.locator('.brand-mark').evaluate(image => image.decode());
@@ -201,10 +236,24 @@ try {
   await page.frameLocator('#notification-frame').locator('body[data-choice="dismissed"]').waitFor();
   console.log('PASS: Netmera-style notification dismissed inside a cross-origin frame.');
 
+  // The page's own count includes its frames. The other site's tab was closed,
+  // so only the total still holds its decline.
+  let before = await declineCounts(context);
+  // The last dismissal may still be on its way to the worker.
+  for (let i = 0; i < 20 && before.total !== before.tabs[0]?.count + 1; i++) {
+    await page.waitForTimeout(100);
+    before = await declineCounts(context);
+  }
+  assert.equal(before.tabs.length, 1);
+  assert.equal(before.tabs[0].badge, String(before.tabs[0].count));
+  assert.equal(before.total, before.tabs[0].count + 1);
+
   await page.reload();
   await page.click('#show');
   await page.waitForFunction(() => document.querySelector('#result').dataset.choice === 'rejected');
+  await expectCounts(context, { tabs: [{ count: 1, badge: '1' }], total: before.total + 1 });
   assert.deepEqual(errors, []);
+  console.log('PASS: a new page starts its badge at zero; the total keeps counting.');
   console.log('PASS: extension works after a page reload; no page errors.');
 
   // Reload the extension while keeping the website open, then trigger its old
