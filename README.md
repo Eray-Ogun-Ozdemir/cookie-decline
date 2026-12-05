@@ -33,6 +33,7 @@ The interface is in English. Consent detection supports **English, German, Turki
 - Supports Google Funding Choices consent controls, including controls operated through their visible labels.
 - Dismisses supported website notification prompts using **Not now**, **Jetzt nicht**, or **Daha Sonra**, including Netmera's custom control inside a matching frame.
 - Detects consent interfaces that appear after the initial page load and runs in matching HTTP/HTTPS frames.
+- Recognizes the markup of common consent platforms: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, and Borlabs. "Accept or subscribe" pages are left for you to decide.
 - Works inside open Shadow DOM, as used by Usercentrics and other modern consent platforms.
 - Includes a global on/off switch, a switch for the current website, an install-free preview, and automated browser tests.
 

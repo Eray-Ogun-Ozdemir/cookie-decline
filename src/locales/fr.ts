@@ -11,17 +11,20 @@ export const fr: Locale = {
     'Accepter uniquement les cookies nécessaires', 'Autoriser uniquement les cookies nécessaires',
     'Accepter uniquement les cookies essentiels', 'N\'accepter que les cookies nécessaires',
   ],
+  platformReject: ['Refuser', 'Rejeter', 'Je refuse'],
   manage: [
     'Paramètres des cookies', 'Paramétrer les cookies', 'Paramétrer', 'Configurer les cookies',
     'Gérer les cookies', 'Gérer les options', 'Gérer mes choix', 'Gérer les préférences', 'Gérer mes préférences',
     'Personnaliser', 'Personnaliser mes choix', 'Personnaliser les cookies', 'Personnaliser mes préférences cookies',
     'Préférences', 'Voir les réglages concernant les cookies',
   ],
+  platformManage: ['Voir les préférences', 'En savoir plus et personnaliser', 'Paramétrer ou refuser'],
   moreOptions: ["Plus d'options"],
   save: [
     'Enregistrer mes choix', 'Enregistrer les choix', 'Enregistrer mes préférences', 'Enregistrer les préférences',
     'Enregistrer et fermer', 'Enregistrer et quitter', 'Confirmer mes choix', 'Confirmer les choix',
     'Confirmer la sélection', 'Valider mes choix', 'Autoriser la sélection', 'Autoriser la sélection de cookies',
+    'Enregistrer et continuer',
   ],
   dismiss: ['Plus tard', 'Pas maintenant', 'Non merci', 'Non, merci', 'Refuser les notifications', 'Bloquer les notifications'],
 
@@ -32,5 +35,5 @@ export const fr: Locale = {
   optOut: /\b(s')?oppos(er|ition)|\bne pas\b/,
   nonEssential: /\b(non|pas)\W(strictement )?(necessaire|essentiel|obligatoire|indispensable)/,
   necessary: /\b(necessaire|essentiel|obligatoire|indispensable)/,
-  optional: /publicit|marketing|analytique|analyse|audience|statistique|performance|personnalis|fonctionnel|preference|reseaux sociaux|interet legitime|geolocalisation|ciblage|facultati|optionnel/,
+  optional: /publicit|marketing|analytique|analyse|audience|statistique|performance|personnalis|fonctionnel|preference|reseaux sociaux|interet legitime|geolocalisation|ciblage|facultati|optionnel|fonctionnalite|experience|mesure/,
 };

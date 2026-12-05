@@ -26,7 +26,9 @@ function pattern(key: Keys<RegExp>): RegExp {
 /** Normalized button labels of all languages. */
 export const LABELS = {
   reject: labels('reject'),
+  platformReject: labels('platformReject'),
   manage: labels('manage'),
+  platformManage: labels('platformManage'),
   moreOptions: labels('moreOptions'),
   save: labels('save'),
   dismiss: labels('dismiss'),

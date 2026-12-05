@@ -10,8 +10,15 @@
 export type Locale = {
   /** Buttons that decline all optional cookies, including "necessary only" choices. */
   reject: string[];
+  /**
+   * Short labels such as "Deny", too vague on their own. They count only on the
+   * reject button of a platform in `src/platforms.ts`. Never "reject and subscribe".
+   */
+  platformReject: string[];
   /** Buttons that open the detailed cookie settings. */
   manage: string[];
+  /** Like `manage`, but only on the settings button of a platform in `src/platforms.ts`. */
+  platformManage: string[];
   /** Like `manage`, but also common on ordinary menus, so extra checks apply. */
   moreOptions: string[];
   /** Buttons that save the current selection. Never an "accept all" button. */
