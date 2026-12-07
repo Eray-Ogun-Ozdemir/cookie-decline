@@ -18,6 +18,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Buttons inside an overlay that switches pointer events off for itself but not for its dialog (iubenda) were treated as unclickable.
 
 ### Added
+- The popup and the extension description are translated into Turkish and German with Chrome's `_locales` files, and follow Chrome's language. The browser test checks that each language fits in the popup.
 - A count of declined prompts. The toolbar icon shows a badge for the open page, and the popup shows the count for this page and in total. Rejecting, saving settings after switching options off, and dismissing a notification prompt each count once. Counts stay on the device; the page count starts again when the tab loads a new page, including in-app navigation on single-page sites.
 - Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, and Borlabs consent interfaces, each checked on live sites. Short labels such as "Deny", "Ablehnen", and "Reddet" now count, but only on the platform's own reject button. On "accept or subscribe" pages nothing is clicked.
 - "Functional", "Experience", and "Measurement" switches are recognized as optional, with equivalents in the other languages.

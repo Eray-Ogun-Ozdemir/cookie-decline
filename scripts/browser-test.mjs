@@ -77,6 +77,52 @@ async function expectCounts(context, expected) {
   assert.deepEqual(actual, expected);
 }
 
+/** Opens the popup in Chrome set to another language, checks its text, and that it still fits. */
+async function checkPopupLanguage(language) {
+  const messages = JSON.parse(await readFile(new URL(`../public/_locales/${language}/messages.json`, import.meta.url), 'utf8'));
+  const languageProfile = await mkdtemp(join(tmpdir(), `cookie-decline-${language}-`));
+  const localized = await chromium.launchPersistentContext(languageProfile, {
+    channel: 'chromium',
+    headless: true,
+    locale: language,
+    args: [`--lang=${language}`, `--disable-extensions-except=${pathToExtension}`, `--load-extension=${pathToExtension}`],
+  });
+  try {
+    const popup = await localized.newPage();
+    popup.on('pageerror', error => errors.push(error.message));
+    await popup.setViewportSize({ width: 360, height: 600 });
+    await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+    await popup.waitForFunction(() => !document.querySelector('#enabled').disabled);
+    // The language whose messages Chrome picked for the extension.
+    const shown = await popup.evaluate(() => chrome.i18n.getMessage('htmlLang'));
+    if (shown !== language) {
+      console.log(`SKIP: Chromium ignored --lang=${language} and used ${shown} (macOS does this). CI checks it on Linux.`);
+      return;
+    }
+    assert.equal(await popup.evaluate(() => document.documentElement.lang), language);
+    assert.equal(await popup.locator('h1').innerText(), `${messages.headline1.message}\n${messages.headline2.message}`);
+    assert.equal(await popup.locator('#status').textContent(), messages.statusOn.message);
+    assert.equal(await popup.locator('#site-name').textContent(), messages.thisPage.message);
+    assert.equal(await popup.locator('#enabled').getAttribute('aria-label'), messages.enabledSwitchLabel.message);
+    assert.equal(await popup.locator('#total-stat').textContent(), messages.declinedTotal.message.replace('$COUNT$', '0'));
+    const extension = await popup.evaluate(() => chrome.runtime.getManifest().description);
+    assert.equal(await popup.evaluate(() => chrome.i18n.getMessage('extensionDescription')), messages.extensionDescription.message);
+    assert.ok(extension.length > 0);
+    await popup.locator('.brand-mark').evaluate(image => image.decode());
+    await popup.locator('body').screenshot({ path: join(output, `popup-${language}.png`) });
+    assert.ok(await popup.evaluate(() => document.documentElement.scrollHeight) <= 600, `${language} popup exceeds Chrome's 600px limit`);
+    // No line of text may run past the popup's right edge.
+    const overflowing = await popup.evaluate(() => [...document.querySelectorAll('main *')]
+      .filter(element => element.getBoundingClientRect().right > document.documentElement.clientWidth)
+      .map(element => element.id || element.className || element.tagName));
+    assert.deepEqual(overflowing, []);
+    console.log(`PASS: popup shown in ${language} and fits in 360 × 600.`);
+  } finally {
+    await localized.close();
+    await rm(languageProfile, { recursive: true, force: true });
+  }
+}
+
 const first = await serve();
 const second = await serve();
 let context;
@@ -84,7 +130,10 @@ try {
   context = await chromium.launchPersistentContext(profile, {
     channel: 'chromium',
     headless: true,
-    args: [`--disable-extensions-except=${pathToExtension}`, `--load-extension=${pathToExtension}`],
+    // English on Linux (CI). macOS ignores --lang and uses the system language,
+    // so the popup checks below read the expected text from the extension.
+    locale: 'en-US',
+    args: ['--lang=en-US', `--disable-extensions-except=${pathToExtension}`, `--load-extension=${pathToExtension}`],
     viewport: { width: 1200, height: 850 },
   });
   await context.tracing.start({ screenshots: true, snapshots: true });
@@ -97,7 +146,8 @@ try {
   assert.equal(await popup.locator('#version').textContent(), `v${version}`);
   // The popup is open as a tab here, so the active tab is the popup itself.
   assert.equal(await popup.locator('#site-enabled').isDisabled(), true);
-  assert.equal(await popup.locator('#site-name').textContent(), 'This page');
+  const message = key => popup.evaluate(name => chrome.i18n.getMessage(name), key);
+  assert.equal(await popup.locator('#site-name').textContent(), await message('thisPage'));
 
   const page = await context.newPage();
   await page.goto(first.url);
@@ -190,7 +240,7 @@ try {
   assert.ok(await popup.evaluate(() => document.documentElement.scrollHeight) <= 600, 'popup exceeds Chrome\'s 600px limit');
 
   await popup.locator('#site-enabled').uncheck();
-  await popup.waitForFunction(() => document.querySelector('#site-status').textContent === 'Paused on this site');
+  await popup.waitForFunction(text => document.querySelector('#site-status').textContent === text, await message('sitePausedHere'));
   await page.bringToFront();
   await page.click('#show');
   // "localhost" is a different site from 127.0.0.1, but follows the page it is framed in.
@@ -269,7 +319,9 @@ try {
   // In this test Chromium, runtime.reload unloads command-line-loaded extensions.
   // Check stale-script cleanup here; fresh injection is covered by the page reload above.
   console.log('PASS: stale content script stopped without errors after extension reload.');
-  console.log('Browser checks passed. Screenshots: .test-output/popup.png and .test-output/demo.png');
+
+  for (const language of ['en', 'tr', 'de']) await checkPopupLanguage(language);
+  console.log('Browser checks passed. Screenshots: .test-output/popup*.png and .test-output/demo.png');
 } catch (error) {
   // CI uploads .test-output, so a failure there can be inspected afterwards.
   await context?.tracing.stop({ path: join(output, 'failure-trace.zip') }).catch(() => {});
