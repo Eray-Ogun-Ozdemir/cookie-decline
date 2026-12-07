@@ -49,6 +49,12 @@ const PLATFORMS: Record<string, Platform> = {
     manage: '.iubenda-cs-customize-btn',
   },
   borlabs: { containers: ['#BorlabsCookieBox'] },
+  // HubSpot's banner (didomi.io and many other B2B sites) uses links with
+  // href="javascript:void(0);" as its buttons.
+  hubSpot: {
+    containers: ['#hs-eu-cookie-confirmation'],
+    reject: '#hs-eu-decline-button',
+  },
 };
 
 const all = Object.values(PLATFORMS);

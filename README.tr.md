@@ -29,7 +29,7 @@ Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca, Türkçe, Frans
 - Google Funding Choices onay kontrollerini destekler.
 - Bildirim izni pencerelerini **Daha Sonra**, **Not now** veya **Jetzt nicht** ile kapatır (Netmera dahil).
 - Sayfa yüklendikten sonra beliren pencereleri de yakalar ve eşleşen HTTP/HTTPS çerçevelerinde çalışır.
-- Yaygın onay platformlarını yapısından tanır: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda ve Borlabs. "Kabul et ya da abone ol" sayfalarında kararı sana bırakır.
+- Yaygın onay platformlarını yapısından tanır: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, Borlabs ve HubSpot. "Kabul et ya da abone ol" sayfalarında kararı sana bırakır.
 - Usercentrics gibi platformların kullandığı açık Shadow DOM içinde de çalışır.
 - Kaç isteği reddettiğini gösterir: açık sayfa için araç çubuğundaki simgede bir rozet, açılır pencerede de bu sayfadaki ve toplam sayı.
 - Açılır pencere de aynı 8 dilde, Chrome'un diline göre görünür.
@@ -74,6 +74,7 @@ Yeni bir çerez arayüzü ya da dil eklemek için [CONTRIBUTING.md](CONTRIBUTING
 ## Sınırlamalar
 
 - Yalnızca tanınan etiketler, bağlamlar ve kontroller desteklenir. Açık shadow root'lar desteklenir; kapalı (`closed`) shadow root'lara eklentiler erişemez.
+- Bağlantılara yalnızca sayfada kalıyorlarsa basılır: `href` yoksa, `#…` ise ya da `javascript:void(0)` gibi kendi başına hiçbir şey yapmayan bir `javascript:` bağlantısıysa. Başka sayfaya giden ve kendi kodunu çalıştıran `javascript:` bağlantılarına asla basılmaz.
 - Anlamı ya da durumu belirsiz bir kontrolle karşılaşıldığında akış durur.
 - Eklenti var olan çerezleri silmez ve ağ isteklerini engellemez; sitenin kendi kontrollerini kullanır.
 

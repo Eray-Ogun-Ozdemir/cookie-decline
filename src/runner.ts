@@ -1,5 +1,5 @@
 import { containsDeep, withShadowRootCache } from './dom';
-import { findRejectButtons } from './rules';
+import { findRejectButtons, isNoOpScriptLink } from './rules';
 import { findNotificationDismissButtons } from './notifications';
 import { canSave, findManageButtons, nextPreferenceAction, preferencePanels, preferenceScope } from './preferences';
 
@@ -32,9 +32,34 @@ export function createRunner(document: Document, options: RunnerOptions = {}) {
   function click(element: HTMLElement, kind: string): boolean {
     if (hasAttempted(element, kind)) return false;
     markAttempted(element, kind);
-    element.click();
+    press(element);
     if (DECLINING.has(kind)) options.onDecline?.();
     return true;
+  }
+
+  /**
+   * A click on a "javascript:void(0)" link runs the page's own handlers, then
+   * Chrome tries to open the javascript: address. From an extension that is
+   * blocked by the extension's security policy and logged as an error on the
+   * page, although the address does nothing. Cancel that step once the page's
+   * handlers have run: a listener on the window is the last one to see the click.
+   */
+  function press(element: HTMLElement) {
+    const href = element.tagName === 'A' ? element.getAttribute('href') : null;
+    const view = element.ownerDocument.defaultView;
+    if (href === null || !isNoOpScriptLink(href) || !view) {
+      element.click();
+      return;
+    }
+    const cancel = (event: Event) => {
+      if (event.composedPath()[0] === element) event.preventDefault();
+    };
+    view.addEventListener('click', cancel);
+    try {
+      element.click();
+    } finally {
+      view.removeEventListener('click', cancel);
+    }
   }
 
   return {
