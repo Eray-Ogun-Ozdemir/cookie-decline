@@ -35,6 +35,7 @@ The interface is in English. Consent detection supports **English, German, Turki
 - Detects consent interfaces that appear after the initial page load and runs in matching HTTP/HTTPS frames.
 - Recognizes the markup of common consent platforms: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, and Borlabs. "Accept or subscribe" pages are left for you to decide.
 - Works inside open Shadow DOM, as used by Usercentrics and other modern consent platforms.
+- Shows how many prompts it declined: a badge on the toolbar icon for the open page, and counts for this page and in total in the popup.
 - Includes a global on/off switch, a switch for the current website, an install-free preview, and automated browser tests.
 
 ## How it works
@@ -167,7 +168,7 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 
 ## Privacy and permissions
 
-- The `storage` permission stores the global on/off preference and the names of websites you pause on your device. Resuming a website removes its name.
+- The `storage` permission stores the global on/off preference, the names of websites you pause, and the number of declined prompts on your device. Resuming a website removes its name. The count for an open page is kept only until the tab loads another page or closes; the total holds a number, not where it came from.
 - Content scripts run on HTTP/HTTPS pages to inspect consent interfaces and operate supported controls. Chrome may describe this as access to website data.
 - The extension has no backend, account requirement, AI API integration, telemetry, or outbound data reporting.
 - The popup asks the open page's content script for the site name, so the extension needs no `tabs` or `activeTab` permission.
@@ -198,6 +199,7 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 | `src/notifications.ts` | Website notification prompt dismissal. |
 | `src/watcher.ts` | Page observation and scan scheduling, shared by the extension and the preview. |
 | `src/content.ts` | Settings updates and extension lifecycle handling. |
+| `src/stats.ts`, `src/background.ts` | Declined counts and the toolbar badge, kept by the service worker. |
 | `src/site.ts` | Site names, paused sites, and settings defaults, shared by the content script and the popup. |
 | `src/popup.ts`, `public/popup.*` | The extension popup. |
 | `src/preview.ts` | The install-free preview adapter. |

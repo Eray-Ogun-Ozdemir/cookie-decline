@@ -13,8 +13,10 @@ function setup(markup = '', initialEnabled = true, options: { readFails?: boolea
   const dom = page(markup);
   const listeners = new Set<(changes: Record<string, { newValue?: unknown }>, area: string) => void>();
   const messageListeners = new Set<(message: unknown, sender: object, reply: (response: unknown) => void) => void>();
+  const sent: unknown[] = [];
   const runtime = {
     id: 'extension-test' as string | undefined,
+    sendMessage: async (message: unknown) => { sent.push(message); },
     onMessage: {
       addListener: (listener: typeof messageListeners extends Set<infer T> ? T : never) => messageListeners.add(listener),
       removeListener: (listener: typeof messageListeners extends Set<infer T> ? T : never) => messageListeners.delete(listener),
@@ -52,7 +54,7 @@ function setup(markup = '', initialEnabled = true, options: { readFails?: boolea
   });
   dom.window.eval(contentCode);
   return {
-    dom, runtime, errors,
+    dom, runtime, errors, sent,
     removeStorage() { Reflect.deleteProperty(api, 'storage'); },
     get listenerCount() { return listeners.size + messageListeners.size; },
     get rejects() { return rejects; },
@@ -73,6 +75,27 @@ test('ilk sayfa yüklemesinde ret düğmesini bulur', async () => {
     await delay();
     assert.equal(state.rejects, 1);
     assert.equal(state.accepts, 0);
+  } finally { state.dom.window.close(); }
+});
+
+test('reddi servis çalışanına bir kez bildirir', async () => {
+  const state = setup(banner());
+  try {
+    await delay();
+    assert.equal(state.rejects, 1);
+    assert.deepEqual(state.sent, ['declined']);
+  } finally { state.dom.window.close(); }
+});
+
+test('eklenti yeniden yüklendiyse reddi bildirmeye çalışmaz', async () => {
+  const state = setup('', true);
+  try {
+    await delay();
+    state.runtime.id = undefined;
+    state.dom.window.document.body.insertAdjacentHTML('beforeend', banner());
+    await delay();
+    assert.deepEqual(state.sent, []);
+    assert.deepEqual(state.errors, []);
   } finally { state.dom.window.close(); }
 });
 

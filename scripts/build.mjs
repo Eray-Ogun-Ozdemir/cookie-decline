@@ -10,7 +10,7 @@ const { manifest_version, name, ...manifest } = JSON.parse(await readFile('publi
 await writeFile('dist/manifest.json', `${JSON.stringify({ manifest_version, name, version, ...manifest }, null, 2)}\n`);
 
 const options = {
-  entryPoints: ['src/content.ts', 'src/popup.ts'],
+  entryPoints: ['src/content.ts', 'src/popup.ts', 'src/background.ts'],
   outdir: 'dist',
   bundle: true,
   format: 'iife',
