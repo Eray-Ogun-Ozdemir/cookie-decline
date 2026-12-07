@@ -33,7 +33,7 @@ The interface is in English. Consent detection supports **English, German, Turki
 - Supports Google Funding Choices consent controls, including controls operated through their visible labels.
 - Dismisses supported website notification prompts using **Not now**, **Jetzt nicht**, or **Daha Sonra**, including Netmera's custom control inside a matching frame.
 - Detects consent interfaces that appear after the initial page load and runs in matching HTTP/HTTPS frames.
-- Recognizes the markup of common consent platforms: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, and Borlabs. "Accept or subscribe" pages are left for you to decide.
+- Recognizes the markup of common consent platforms: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, Borlabs, and HubSpot. "Accept or subscribe" pages are left for you to decide.
 - Works inside open Shadow DOM, as used by Usercentrics and other modern consent platforms.
 - Shows how many prompts it declined: a badge on the toolbar icon for the open page, and counts for this page and in total in the popup.
 - The popup is available in the same 8 languages, following Chrome's language.
@@ -181,6 +181,7 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 - Open shadow roots are supported; closed shadow roots cannot be reached by extensions and are not supported.
 - Preference flows stop when a control's meaning or state is unknown, an optional setting cannot be disabled, or the flow exceeds 30 seconds or 100 actions.
 - Necessary cookies are preserved. Reversed opt-out or objection checkboxes are not changed automatically.
+- Links are clicked only when they stay on the page: no `href`, `#…`, or a `javascript:` link that does nothing itself, such as `javascript:void(0)`. Links to other pages and `javascript:` links that run code of their own are never clicked.
 - Each action is attempted once per element to prevent repeated clicking. Some websites reuse existing controls when reopening a consent interface.
 - Notification dismissal postpones a website's request. It does not permanently block notifications or operate Chrome's native permission dialogs.
 - The extension uses the website's own controls. It does not independently verify that the site honors the recorded choice or stops all tracking.

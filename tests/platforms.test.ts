@@ -40,9 +40,16 @@ const PLATFORMS: Record<string, (label: string, attributes?: string) => string> 
   iubenda: label => `<div id="iubenda-cs-banner" style="pointer-events: none"><div class="iubenda-cs-container" style="pointer-events: auto">
     <button class="iubenda-cs-accept-btn" id="iub-accept" style="pointer-events: auto">Accept</button>
     <button class="iubenda-cs-reject-btn" id="iub-reject" style="pointer-events: auto">${label}</button></div></div>`,
+  // didomi.io. The buttons are links to "javascript:void(0);".
+  hubSpot: label => `<div id="hs-eu-cookie-confirmation" style="position: fixed"><div id="hs-eu-cookie-confirmation-inner">
+    <a id="hs-eu-close-button" href="javascript:void(0);" role="button">×</a>
+    <div id="hs-en-cookie-confirmation-buttons-area"><div class="hs-eu-cookie-confirmation-button-group">
+    <a id="hs-eu-confirmation-button" href="javascript:void(0);" role="button">Accept</a>
+    <a id="hs-eu-decline-button" href="javascript:void(0);" role="button">${label}</a></div></div></div></div>`,
 };
 const REJECT_ID: Record<string, string> = {
   sourcepoint: 'sp-reject', trustArc: 'truste-consent-required', cookieYes: 'cky-reject', complianz: 'cmplz-deny', iubenda: 'iub-reject',
+  hubSpot: 'hs-eu-decline-button',
 };
 
 for (const [name, markup] of Object.entries(PLATFORMS)) {
@@ -177,3 +184,36 @@ for (const [site, reject, settings, accept] of [
     assert.deepEqual(clicked(zara(reject, settings, accept)), ['onetrust-reject-all-handler']);
   });
 }
+
+test('hubSpot: the page handles the click, then the empty javascript: address is not opened', () => {
+  const dom = page(PLATFORMS.hubSpot('Decline'));
+  try {
+    const { document } = dom.window;
+    const seen: { handled: boolean; event?: Event } = { handled: false };
+    document.getElementById('hs-eu-decline-button')!.addEventListener('click', () => { seen.handled = true; });
+    dom.window.addEventListener('click', event => { seen.event = event; });
+    const runner = createRunner(document);
+    runner.setEnabled(true);
+    assert.equal(runner.scan(), true);
+    assert.equal(seen.handled, true);
+    // Chrome would otherwise try to open "javascript:void(0);" and log a policy error.
+    assert.equal(seen.event?.defaultPrevented, true);
+  } finally { dom.window.close(); }
+});
+
+test('ordinary buttons and # links keep their default action', () => {
+  for (const markup of [
+    '<div class="cookie-banner"><p>Cookies</p><button id="x">Reject all</button></div>',
+    '<div class="cookie-banner"><p>Cookies</p><a id="x" href="#">Reject all</a></div>',
+  ]) {
+    const dom = page(markup);
+    try {
+      let event: Event | undefined;
+      dom.window.addEventListener('click', clicked => { event = clicked; });
+      const runner = createRunner(dom.window.document);
+      runner.setEnabled(true);
+      assert.equal(runner.scan(), true);
+      assert.equal(event?.defaultPrevented, false, markup);
+    } finally { dom.window.close(); }
+  }
+});

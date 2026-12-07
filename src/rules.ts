@@ -75,7 +75,16 @@ export function isAvailable(element: HTMLElement): boolean {
   if (element.tagName !== 'A') return true;
   // Never follow a link to another page; only in-page and script-driven links.
   const href = element.getAttribute('href');
-  return href === null || href.startsWith('#');
+  return href === null || href.startsWith('#') || isNoOpScriptLink(href);
+}
+
+/**
+ * "javascript:void(0)" and its variants do nothing themselves; the page's own
+ * click handler does the work, as with "#". Any other javascript: link runs
+ * code of its own, which could navigate or do something else, so it is skipped.
+ */
+export function isNoOpScriptLink(href: string): boolean {
+  return /^\s*javascript:\s*(?:void\s*\(?\s*0\s*\)?\s*;?|;)?\s*$/i.test(href);
 }
 
 export function findRejectButtons(document: Document): HTMLElement[] {

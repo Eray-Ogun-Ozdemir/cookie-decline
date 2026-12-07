@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { findRejectButtons, isRejectLabel } from '../src/rules';
+import { findRejectButtons, isNoOpScriptLink, isRejectLabel } from '../src/rules';
 import { createRunner } from '../src/runner';
 import { banner, page } from './helpers';
 
@@ -34,6 +34,10 @@ const negatives: [string, string][] = [
   ['aria-hidden kapsayıcı', `<div aria-hidden="true">${banner()}</div>`],
   ['devre dışı kapsayıcı', `<div aria-disabled="true">${banner()}</div>`],
   ['dış adrese giden bağlantı', '<div class="cookie-banner"><p>Cookies</p><a href="https://example.test/delete">Reject all</a></div>'],
+  ['kendi kodunu çalıştıran javascript: bağlantısı', '<div class="cookie-banner"><p>Cookies</p><a href="javascript:acceptAll()">Reject all</a></div>'],
+  ['başka sayfaya giden javascript: bağlantısı', '<div class="cookie-banner"><p>Cookies</p><a href="javascript:location=\'/consent?all=1\'">Reject all</a></div>'],
+  ['aynı sayfayı yeniden yükleyen boş bağlantı', '<div class="cookie-banner"><p>Cookies</p><a href="">Reject all</a></div>'],
+  ['çerez penceresi dışındaki javascript:void(0) bağlantısı', '<main><a href="javascript:void(0)">Reject all</a></main>'],
   ['kabul et erişilebilir etiketi', banner('Reject all', 'aria-label="Accept all"')],
 ];
 for (const [name, markup] of negatives) {
@@ -82,4 +86,16 @@ test('çalıştırıcı kapalıyken tıklamaz, açılınca yalnızca ret seçene
     assert.equal(rejects, 1);
     assert.equal(accepts, 0);
   } finally { dom.window.close(); }
+});
+
+test('hiçbir şey yapmayan javascript: bağlantıları # gibi tıklanabilir', () => {
+  for (const href of ['javascript:void(0)', 'javascript:void(0);', 'JavaScript:void(0)', 'javascript: void 0', 'javascript:;', 'javascript:']) {
+    assert.equal(isNoOpScriptLink(href), true, href);
+    const dom = page(`<div class="cookie-banner"><p>Cookies</p><a id="reject" href="${href}">Reject all</a></div>`);
+    try { assert.equal(findRejectButtons(dom.window.document)[0]?.id, 'reject', href); }
+    finally { dom.window.close(); }
+  }
+  for (const href of ['javascript:acceptAll()', 'javascript:void(0);acceptAll()', 'javascript:window.open("/")', 'javascript:void(1)', '/javascript:void(0)']) {
+    assert.equal(isNoOpScriptLink(href), false, href);
+  }
 });
