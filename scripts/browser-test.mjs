@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, readFile, realpath, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readdir, readFile, realpath, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -320,7 +320,8 @@ try {
   // Check stale-script cleanup here; fresh injection is covered by the page reload above.
   console.log('PASS: stale content script stopped without errors after extension reload.');
 
-  for (const language of ['en', 'tr', 'de']) await checkPopupLanguage(language);
+  const popupLanguages = (await readdir(new URL('../public/_locales/', import.meta.url))).sort();
+  for (const language of popupLanguages) await checkPopupLanguage(language);
   console.log('Browser checks passed. Screenshots: .test-output/popup*.png and .test-output/demo.png');
 } catch (error) {
   // CI uploads .test-output, so a failure there can be inspected afterwards.

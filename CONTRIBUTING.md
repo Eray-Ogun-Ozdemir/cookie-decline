@@ -27,7 +27,7 @@ The popup and the extension description use Chrome's own translation files in `p
 
 1. Copy `public/_locales/en/messages.json` to a folder named after the language code, such as `public/_locales/fr/`. Translate each `message` and set `htmlLang` to the folder name. The `description` fields are notes for translators and can be left out.
 2. Keep `$COUNT$` in the two count messages; the number is shown there in bold. Keep `extensionDescription` within 132 characters.
-3. Update the language list in `tests/i18n.test.ts` and add the language to `checkPopupLanguage` in `scripts/browser-test.mjs`. The browser test checks that the popup still fits in 360 × 600 pixels. On macOS Chromium ignores `--lang` and uses the system language, so that check runs fully on Linux (CI).
+3. A new consent language in `src/locales/` needs a popup translation too; `tests/i18n.test.ts` checks that both lists match. The browser test opens the popup in every folder of `public/_locales/` and checks that the popup still fits in 360 × 600 pixels. On macOS Chromium ignores `--lang` and uses the system language, so that check runs fully on Linux (CI).
 
 ## Adding a consent interface
 

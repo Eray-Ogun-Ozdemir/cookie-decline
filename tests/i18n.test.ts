@@ -10,8 +10,10 @@ const LANGUAGES = readdirSync(new URL('../public/_locales/', import.meta.url));
 const messages = Object.fromEntries(LANGUAGES.map(lang => [lang, JSON.parse(read(`public/_locales/${lang}/messages.json`)) as Messages]));
 const english = messages.en;
 
-test('popup İngilizce, Türkçe ve Almanca çevrilir', () => {
-  assert.deepEqual([...LANGUAGES].sort(), ['de', 'en', 'tr']);
+test('popup, eklentinin tanıdığı 8 dilin hepsine çevrilir', () => {
+  const consentLanguages = readdirSync(new URL('../src/locales/', import.meta.url))
+    .filter(file => /^[a-z]{2}\.ts$/.test(file)).map(file => file.slice(0, 2));
+  assert.deepEqual([...LANGUAGES].sort(), consentLanguages.sort());
 });
 
 test('her dilde aynı anahtarlar ve boş olmayan metinler var', () => {

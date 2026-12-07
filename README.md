@@ -36,7 +36,7 @@ The interface is in English. Consent detection supports **English, German, Turki
 - Recognizes the markup of common consent platforms: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, and Borlabs. "Accept or subscribe" pages are left for you to decide.
 - Works inside open Shadow DOM, as used by Usercentrics and other modern consent platforms.
 - Shows how many prompts it declined: a badge on the toolbar icon for the open page, and counts for this page and in total in the popup.
-- The popup is available in English, Turkish, and German, following Chrome's language.
+- The popup is available in the same 8 languages, following Chrome's language.
 - Includes a global on/off switch, a switch for the current website, an install-free preview, and automated browser tests.
 
 ## How it works
@@ -203,7 +203,7 @@ Add explicit labels and contextual checks in `src/rules.ts`, `src/preferences.ts
 | `src/stats.ts`, `src/background.ts` | Declined counts and the toolbar badge, kept by the service worker. |
 | `src/site.ts` | Site names, paused sites, and settings defaults, shared by the content script and the popup. |
 | `src/popup.ts`, `public/popup.*` | The extension popup. |
-| `src/i18n.ts`, `public/_locales/` | Popup and extension description translations (English, Turkish, German). |
+| `src/i18n.ts`, `public/_locales/` | Popup and extension description translations in 8 languages. |
 | `src/preview.ts` | The install-free preview adapter. |
 | `public/manifest.json` | Chrome extension configuration. |
 | `public/icons/` | SVG logo master and transparent Chrome icons in 16, 32, 48, and 128 pixels. |

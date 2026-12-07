@@ -1,0 +1,104 @@
+{
+  "htmlLang": {
+    "message": "es"
+  },
+  "extensionDescription": {
+    "message": "Rechaza las solicitudes de consentimiento de cookies compatibles y cierra los avisos de notificación de los sitios. 8 idiomas."
+  },
+  "eyebrow": {
+    "message": "MENOS CLICS. MÁS CONTROL."
+  },
+  "headline1": {
+    "message": "Rechaza cookies."
+  },
+  "headline2": {
+    "message": "Sigue navegando."
+  },
+  "tagline": {
+    "message": "Tu elección, sin docenas de clics."
+  },
+  "controlsLabel": {
+    "message": "Rechazo automático del consentimiento"
+  },
+  "enabledSwitchLabel": {
+    "message": "Rechazar automáticamente las cookies opcionales"
+  },
+  "siteSwitchLabel": {
+    "message": "Rechazar automáticamente en este sitio"
+  },
+  "loading": {
+    "message": "Cargando…"
+  },
+  "readingPreferences": {
+    "message": "Leyendo tus preferencias."
+  },
+  "checkingPage": {
+    "message": "Comprobando esta página…"
+  },
+  "statusOn": {
+    "message": "Rechazo automático activado"
+  },
+  "statusPaused": {
+    "message": "En pausa"
+  },
+  "descriptionOn": {
+    "message": "Rechaza las cookies opcionales reconocidas y cierra los avisos de notificación."
+  },
+  "descriptionOff": {
+    "message": "El rechazo automático está en pausa en todos los sitios."
+  },
+  "thisPage": {
+    "message": "Esta página"
+  },
+  "siteNotRunning": {
+    "message": "No activo aquí. Recarga la página."
+  },
+  "sitePausedAll": {
+    "message": "En pausa en todos los sitios"
+  },
+  "sitePausedHere": {
+    "message": "En pausa en este sitio"
+  },
+  "siteOn": {
+    "message": "Activado en este sitio"
+  },
+  "declinedOnPage": {
+    "message": "Rechazados en esta página: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "declinedTotal": {
+    "message": "total: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "detailsLabel": {
+    "message": "Funciones"
+  },
+  "featureLanguages": {
+    "message": "Reconoce banners en 8 idiomas"
+  },
+  "featureLocal": {
+    "message": "Funciona localmente en tu navegador"
+  },
+  "limits": {
+    "message": "Se detiene ante opciones dudosas. Cobertura variable."
+  },
+  "footer": {
+    "message": "Tu navegador. Tu elección."
+  },
+  "readError": {
+    "message": "No se pudieron leer tus preferencias. Vuelve a abrir la ventana de la extensión."
+  },
+  "saveError": {
+    "message": "No se pudo guardar tu preferencia. Inténtalo de nuevo."
+  }
+}

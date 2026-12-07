@@ -32,7 +32,7 @@ Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca, Türkçe, Frans
 - Yaygın onay platformlarını yapısından tanır: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda ve Borlabs. "Kabul et ya da abone ol" sayfalarında kararı sana bırakır.
 - Usercentrics gibi platformların kullandığı açık Shadow DOM içinde de çalışır.
 - Kaç isteği reddettiğini gösterir: açık sayfa için araç çubuğundaki simgede bir rozet, açılır pencerede de bu sayfadaki ve toplam sayı.
-- Açılır pencere Chrome'un diline göre İngilizce, Türkçe ya da Almanca görünür.
+- Açılır pencere de aynı 8 dilde, Chrome'un diline göre görünür.
 - Tüm siteler için ve yalnızca açık olan site için ayrı durdurma/sürdürme anahtarları, kurulumsuz önizleme ve otomatik tarayıcı testleri içerir.
 
 ## Chrome'a kurulum

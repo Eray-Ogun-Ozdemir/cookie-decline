@@ -1,0 +1,104 @@
+{
+  "htmlLang": {
+    "message": "nl"
+  },
+  "extensionDescription": {
+    "message": "Weigert ondersteunde verzoeken om cookietoestemming en sluit meldingsverzoeken van websites. Ondersteunt 8 talen."
+  },
+  "eyebrow": {
+    "message": "MINDER KLIKKEN. MEER CONTROLE."
+  },
+  "headline1": {
+    "message": "Weiger cookies."
+  },
+  "headline2": {
+    "message": "Surf gewoon door."
+  },
+  "tagline": {
+    "message": "Jouw keuze, zonder tientallen klikken."
+  },
+  "controlsLabel": {
+    "message": "Automatisch weigeren van toestemming"
+  },
+  "enabledSwitchLabel": {
+    "message": "Optionele cookies automatisch weigeren"
+  },
+  "siteSwitchLabel": {
+    "message": "Automatisch weigeren op deze site"
+  },
+  "loading": {
+    "message": "Laden…"
+  },
+  "readingPreferences": {
+    "message": "Je voorkeuren worden gelezen."
+  },
+  "checkingPage": {
+    "message": "Deze pagina wordt gecontroleerd…"
+  },
+  "statusOn": {
+    "message": "Automatisch weigeren aan"
+  },
+  "statusPaused": {
+    "message": "Gepauzeerd"
+  },
+  "descriptionOn": {
+    "message": "Herkende optionele cookies worden geweigerd, meldingsverzoeken gesloten."
+  },
+  "descriptionOff": {
+    "message": "Automatisch weigeren is op alle sites gepauzeerd."
+  },
+  "thisPage": {
+    "message": "Deze pagina"
+  },
+  "siteNotRunning": {
+    "message": "Hier niet actief. Herlaad de pagina."
+  },
+  "sitePausedAll": {
+    "message": "Gepauzeerd op alle sites"
+  },
+  "sitePausedHere": {
+    "message": "Gepauzeerd op deze site"
+  },
+  "siteOn": {
+    "message": "Aan voor deze site"
+  },
+  "declinedOnPage": {
+    "message": "$COUNT$ geweigerd op deze pagina",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "declinedTotal": {
+    "message": "$COUNT$ in totaal",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "detailsLabel": {
+    "message": "Functies"
+  },
+  "featureLanguages": {
+    "message": "Herkent banners in 8 talen"
+  },
+  "featureLocal": {
+    "message": "Werkt lokaal in je browser"
+  },
+  "limits": {
+    "message": "Stopt bij onduidelijke keuzes. Niet elke site werkt."
+  },
+  "footer": {
+    "message": "Jouw browser. Jouw keuze."
+  },
+  "readError": {
+    "message": "Je voorkeuren konden niet worden gelezen. Open het extensievenster opnieuw."
+  },
+  "saveError": {
+    "message": "Je voorkeur kon niet worden opgeslagen. Probeer het opnieuw."
+  }
+}

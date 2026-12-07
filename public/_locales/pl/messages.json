@@ -1,0 +1,104 @@
+{
+  "htmlLang": {
+    "message": "pl"
+  },
+  "extensionDescription": {
+    "message": "Odrzuca obsługiwane prośby o zgodę na pliki cookie i zamyka prośby stron o powiadomienia. Obsługuje 8 języków."
+  },
+  "eyebrow": {
+    "message": "MNIEJ KLIKNIĘĆ. WIĘCEJ KONTROLI."
+  },
+  "headline1": {
+    "message": "Odrzuć cookies."
+  },
+  "headline2": {
+    "message": "Przeglądaj dalej."
+  },
+  "tagline": {
+    "message": "Twój wybór bez dziesiątek kliknięć."
+  },
+  "controlsLabel": {
+    "message": "Automatyczne odrzucanie zgód"
+  },
+  "enabledSwitchLabel": {
+    "message": "Automatycznie odrzucaj opcjonalne pliki cookie"
+  },
+  "siteSwitchLabel": {
+    "message": "Automatycznie odrzucaj na tej stronie"
+  },
+  "loading": {
+    "message": "Wczytywanie…"
+  },
+  "readingPreferences": {
+    "message": "Odczytywanie ustawień."
+  },
+  "checkingPage": {
+    "message": "Sprawdzanie tej strony…"
+  },
+  "statusOn": {
+    "message": "Auto-odrzucanie włączone"
+  },
+  "statusPaused": {
+    "message": "Wstrzymane"
+  },
+  "descriptionOn": {
+    "message": "Rozpoznane opcjonalne zgody są odrzucane, a prośby o powiadomienia zamykane."
+  },
+  "descriptionOff": {
+    "message": "Automatyczne odrzucanie jest wstrzymane na wszystkich stronach."
+  },
+  "thisPage": {
+    "message": "Ta strona"
+  },
+  "siteNotRunning": {
+    "message": "Tu nieaktywne. Odśwież stronę."
+  },
+  "sitePausedAll": {
+    "message": "Wstrzymane na wszystkich stronach"
+  },
+  "sitePausedHere": {
+    "message": "Wstrzymane na tej stronie"
+  },
+  "siteOn": {
+    "message": "Włączone na tej stronie"
+  },
+  "declinedOnPage": {
+    "message": "Odrzucone na tej stronie: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "declinedTotal": {
+    "message": "łącznie: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "detailsLabel": {
+    "message": "Funkcje"
+  },
+  "featureLanguages": {
+    "message": "Rozpoznaje banery w 8 językach"
+  },
+  "featureLocal": {
+    "message": "Działa lokalnie w przeglądarce"
+  },
+  "limits": {
+    "message": "Staje przy niejasnych opcjach. Zasięg bywa różny."
+  },
+  "footer": {
+    "message": "Twoja przeglądarka. Twój wybór."
+  },
+  "readError": {
+    "message": "Nie udało się odczytać ustawień. Otwórz ponownie okno rozszerzenia."
+  },
+  "saveError": {
+    "message": "Nie udało się zapisać ustawienia. Spróbuj ponownie."
+  }
+}
