@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - New logo: a cracked cookie shield. The SVG master lives in `public/icons/`, and `npm run icons` regenerates the PNG icons.
 
 ### Fixed
+- Zara's cookie banner (OneTrust) was not declined in Germany and Spain. "Optionale Cookies deaktivieren" and "Rechazar opcionales" now count as rejecting, with "Disable optional cookies" and "İsteğe bağlı çerezleri devre dışı bırak" added as equivalents.
 - Consent switches labeled "Non-necessary", "Not required", "Nicht erforderliche", or "Gerekli değil" were mistaken for necessary cookies and left on. They are now switched off before saving.
 - A lone "Cookie preferences" link in a page footer (samsung.com, poste.it) was mistaken for a consent banner, so the settings opened on their own. The settings of a banner that was just declined also stay shut while it closes.
 - Buttons inside an overlay that switches pointer events off for itself but not for its dialog (iubenda) were treated as unclickable.

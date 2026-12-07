@@ -155,3 +155,25 @@ test('does not open the settings from a footer link', () => {
 test('a button that cannot be clicked stays unavailable', () => {
   assert.deepEqual(clicked(`<div role="dialog" style="pointer-events: none"><p>We use cookies.</p><button id="reject">Reject all</button></div>`), []);
 });
+
+// zara.com, checked in December 2026. OneTrust's reject button carries a label of
+// Zara's own. The settings button's accessible name has a suffix and is not used.
+const zara = (reject: string, settings: string, accept: string) => `<div id="onetrust-consent-sdk"><div id="onetrust-banner-sdk" role="dialog" aria-label="Datenschutz">
+  <div>Wir verwenden eigene Cookies und Cookies von Drittanbietern.</div>
+  <button id="onetrust-pc-btn-handler" aria-label="${settings}, Öffnet das Einstellungscenter-Dialogfeld">${settings}</button>
+  <button id="onetrust-reject-all-handler">${reject}</button>
+  <button id="onetrust-accept-btn-handler">${accept}</button></div></div>`;
+
+for (const [site, reject, settings, accept] of [
+  ['de', 'OPTIONALE COOKIES DEAKTIVIEREN', 'COOKIE-EINSTELLUNGEN', 'ALLE COOKIE AKZEPTIEREN'],
+  ['es', 'RECHAZAR OPCIONALES', 'CONFIGURACIÓN DE COOKIES', 'ACEPTAR TODAS LAS COOKIES'],
+  ['tr', 'İSTEĞE BAĞLI ÇEREZLERİ REDDET', 'TANIMLAMA BİLGİSİ AYARLARI', 'TÜM ÇEREZLERİ KABUL ET'],
+  ['uk', 'REJECT OPTIONAL COOKIES', 'COOKIE SETTINGS', 'ACCEPT ALL COOKIES'],
+  ['fr', 'REFUSER LES COOKIES FACULTATIFS', 'PARAMÈTRES DES COOKIES', 'ACCEPTER TOUS LES COOKIES'],
+  ['it', 'RIFIUTA I COOKIE OPZIONALI', 'IMPOSTAZIONI COOKIE', 'ACCETTA TUTTI I COOKIE'],
+  ['pl', 'ODRZUĆ OPCJONALNE PLIKI COOKIE', 'USTAWIENIA PLIKÓW COOKIE', 'AKCEPTUJ WSZYSTKIE PLIKI COOKIE'],
+]) {
+  test(`Zara (${site}): isteğe bağlı çerezleri reddeder, kabul etmez`, () => {
+    assert.deepEqual(clicked(zara(reject, settings, accept)), ['onetrust-reject-all-handler']);
+  });
+}

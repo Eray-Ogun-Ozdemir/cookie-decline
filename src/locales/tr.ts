@@ -3,7 +3,7 @@ import type { Locale } from './types';
 export const tr: Locale = {
   reject: [
     'Tümünü reddet', 'Hepsini reddet', 'Tüm çerezleri reddet', 'Çerezleri reddet',
-    'İsteğe bağlı çerezleri reddet', 'Zorunlu olmayan çerezleri reddet',
+    'İsteğe bağlı çerezleri reddet', 'İsteğe bağlı çerezleri devre dışı bırak', 'Zorunlu olmayan çerezleri reddet',
     'Yalnızca gerekli çerezler', 'Sadece gerekli çerezler',
     'Yalnızca zorunlu çerezler', 'Sadece zorunlu çerezler',
     'Yalnızca gerekli çerezlere izin ver', 'Sadece gerekli çerezlere izin ver',

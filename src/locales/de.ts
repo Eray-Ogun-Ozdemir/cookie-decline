@@ -8,6 +8,7 @@ export const de: Locale = {
     'Nur erforderliche Cookies zulassen', 'Nur notwendige Cookies zulassen',
     'Nur erforderliche Cookies erlauben', 'Nur notwendige Cookies erlauben',
     'Optionale ablehnen', 'Nur erforderliche', 'Nur essenzielle Cookies akzeptieren',
+    'Optionale Cookies deaktivieren', 'Optionale Cookies ablehnen',
   ],
   platformReject: ['Ablehnen', 'Verweigern', 'Nicht akzeptieren'],
   manage: [
