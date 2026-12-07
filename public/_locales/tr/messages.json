@@ -1,0 +1,104 @@
+{
+  "htmlLang": {
+    "message": "tr"
+  },
+  "extensionDescription": {
+    "message": "Desteklenen çerez onay isteklerini reddeder ve sitelerin bildirim isteklerini kapatır. 8 dili destekler."
+  },
+  "eyebrow": {
+    "message": "DAHA AZ TIK. DAHA ÇOK KONTROL."
+  },
+  "headline1": {
+    "message": "Çerezleri reddet."
+  },
+  "headline2": {
+    "message": "Rahatça gezin."
+  },
+  "tagline": {
+    "message": "Tercihin bir düzine tık gerektirmemeli."
+  },
+  "controlsLabel": {
+    "message": "Otomatik onay yönetimi"
+  },
+  "enabledSwitchLabel": {
+    "message": "İsteğe bağlı çerezleri otomatik reddet"
+  },
+  "siteSwitchLabel": {
+    "message": "Bu sitede otomatik reddet"
+  },
+  "loading": {
+    "message": "Yükleniyor…"
+  },
+  "readingPreferences": {
+    "message": "Tercihlerin okunuyor."
+  },
+  "checkingPage": {
+    "message": "Sayfa kontrol ediliyor…"
+  },
+  "statusOn": {
+    "message": "Otomatik reddetme açık"
+  },
+  "statusPaused": {
+    "message": "Duraklatıldı"
+  },
+  "descriptionOn": {
+    "message": "Tanınan isteğe bağlı onaylar reddedilir, bildirim istekleri kapatılır."
+  },
+  "descriptionOff": {
+    "message": "Otomatik onay yönetimi tüm sitelerde duraklatıldı."
+  },
+  "thisPage": {
+    "message": "Bu sayfa"
+  },
+  "siteNotRunning": {
+    "message": "Burada çalışmıyor. Sayfayı yenile."
+  },
+  "sitePausedAll": {
+    "message": "Tüm sitelerde duraklatıldı"
+  },
+  "sitePausedHere": {
+    "message": "Bu sitede duraklatıldı"
+  },
+  "siteOn": {
+    "message": "Bu sitede açık"
+  },
+  "declinedOnPage": {
+    "message": "Bu sayfada $COUNT$ reddedildi",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "declinedTotal": {
+    "message": "toplam $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "detailsLabel": {
+    "message": "Özellikler"
+  },
+  "featureLanguages": {
+    "message": "8 dildeki çerez pencerelerini tanır"
+  },
+  "featureLocal": {
+    "message": "Tarayıcında yerel olarak çalışır"
+  },
+  "limits": {
+    "message": "Belirsiz seçimlerde durur. Site desteği değişebilir."
+  },
+  "footer": {
+    "message": "Senin tarayıcın. Senin seçimin."
+  },
+  "readError": {
+    "message": "Tercihlerin okunamadı. Eklenti penceresini yeniden açmayı dene."
+  },
+  "saveError": {
+    "message": "Tercihin kaydedilemedi. Lütfen tekrar dene."
+  }
+}

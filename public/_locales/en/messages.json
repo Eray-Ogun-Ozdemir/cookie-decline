@@ -1,0 +1,134 @@
+{
+  "htmlLang": {
+    "message": "en",
+    "description": "Language code for the popup's lang attribute."
+  },
+  "extensionDescription": {
+    "message": "Declines supported cookie consent requests and dismisses website notification prompts. Supports 8 languages.",
+    "description": "Extension description in Chrome and the Web Store. At most 132 characters."
+  },
+  "eyebrow": {
+    "message": "FEWER CLICKS. MORE CONTROL.",
+    "description": "Small text above the headline, written in capitals."
+  },
+  "headline1": {
+    "message": "Decline cookies.",
+    "description": "First line of the headline."
+  },
+  "headline2": {
+    "message": "Keep browsing.",
+    "description": "Second line of the headline."
+  },
+  "tagline": {
+    "message": "Your choice shouldn't take a dozen clicks.",
+    "description": "Text under the headline."
+  },
+  "controlsLabel": {
+    "message": "Automatic consent handling",
+    "description": "Accessible name of the switches section."
+  },
+  "enabledSwitchLabel": {
+    "message": "Automatically decline optional cookies",
+    "description": "Accessible name of the switch for all sites."
+  },
+  "siteSwitchLabel": {
+    "message": "Automatically decline on this site",
+    "description": "Accessible name of the switch for the open site."
+  },
+  "loading": {
+    "message": "Loading…",
+    "description": "Shown while the popup starts."
+  },
+  "readingPreferences": {
+    "message": "Reading your preferences.",
+    "description": "Shown while settings are read."
+  },
+  "checkingPage": {
+    "message": "Checking this page…",
+    "description": "Shown while the open page is checked."
+  },
+  "statusOn": {
+    "message": "Auto-decline on",
+    "description": "Status when the extension is on."
+  },
+  "statusPaused": {
+    "message": "Paused",
+    "description": "Status when the extension is paused everywhere."
+  },
+  "descriptionOn": {
+    "message": "Recognized optional consent is declined and notification prompts are dismissed.",
+    "description": "Explains what happens while the extension is on."
+  },
+  "descriptionOff": {
+    "message": "Automatic consent handling is paused on all sites.",
+    "description": "Explains the paused state."
+  },
+  "thisPage": {
+    "message": "This page",
+    "description": "Shown instead of a site name when the site is unknown."
+  },
+  "siteNotRunning": {
+    "message": "Not running here. Reload the page.",
+    "description": "The extension does not run on the open page."
+  },
+  "sitePausedAll": {
+    "message": "Paused on all sites",
+    "description": "Site status while paused everywhere."
+  },
+  "sitePausedHere": {
+    "message": "Paused on this site",
+    "description": "Site status while paused on this site."
+  },
+  "siteOn": {
+    "message": "On for this site",
+    "description": "Site status while on."
+  },
+  "declinedOnPage": {
+    "message": "$COUNT$ declined on this page",
+    "description": "Prompts declined on the open page. $COUNT$ is shown in bold.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "declinedTotal": {
+    "message": "$COUNT$ in total",
+    "description": "Prompts declined in total. $COUNT$ is shown in bold.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "detailsLabel": {
+    "message": "Supported features",
+    "description": "Accessible name of the features list."
+  },
+  "featureLanguages": {
+    "message": "Works in 8 consent languages",
+    "description": "Feature line."
+  },
+  "featureLocal": {
+    "message": "Runs locally in your browser",
+    "description": "Feature line."
+  },
+  "limits": {
+    "message": "Stops at unclear choices. Website coverage varies.",
+    "description": "Note about limitations."
+  },
+  "footer": {
+    "message": "Your browser. Your choice.",
+    "description": "Footer slogan."
+  },
+  "readError": {
+    "message": "Unable to read your preferences. Try reopening the extension popup.",
+    "description": "Settings could not be read."
+  },
+  "saveError": {
+    "message": "Unable to save your preference. Please try again.",
+    "description": "A setting could not be saved."
+  }
+}

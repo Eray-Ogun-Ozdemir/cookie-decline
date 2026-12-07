@@ -1,0 +1,104 @@
+{
+  "htmlLang": {
+    "message": "de"
+  },
+  "extensionDescription": {
+    "message": "Lehnt unterstützte Cookie-Einwilligungen ab und schließt Benachrichtigungsanfragen von Websites. Unterstützt 8 Sprachen."
+  },
+  "eyebrow": {
+    "message": "WENIGER KLICKS. MEHR KONTROLLE."
+  },
+  "headline1": {
+    "message": "Cookies ablehnen."
+  },
+  "headline2": {
+    "message": "Weitersurfen."
+  },
+  "tagline": {
+    "message": "Deine Wahl ohne Dutzende Klicks."
+  },
+  "controlsLabel": {
+    "message": "Automatische Cookie-Ablehnung"
+  },
+  "enabledSwitchLabel": {
+    "message": "Optionale Cookies automatisch ablehnen"
+  },
+  "siteSwitchLabel": {
+    "message": "Auf dieser Website automatisch ablehnen"
+  },
+  "loading": {
+    "message": "Wird geladen…"
+  },
+  "readingPreferences": {
+    "message": "Einstellungen werden gelesen."
+  },
+  "checkingPage": {
+    "message": "Seite wird geprüft…"
+  },
+  "statusOn": {
+    "message": "Auto-Ablehnen an"
+  },
+  "statusPaused": {
+    "message": "Pausiert"
+  },
+  "descriptionOn": {
+    "message": "Erkannte optionale Cookies werden abgelehnt, Benachrichtigungsanfragen geschlossen."
+  },
+  "descriptionOff": {
+    "message": "Die automatische Ablehnung ist auf allen Websites pausiert."
+  },
+  "thisPage": {
+    "message": "Diese Seite"
+  },
+  "siteNotRunning": {
+    "message": "Hier nicht aktiv. Lade die Seite neu."
+  },
+  "sitePausedAll": {
+    "message": "Auf allen Websites pausiert"
+  },
+  "sitePausedHere": {
+    "message": "Auf dieser Website pausiert"
+  },
+  "siteOn": {
+    "message": "Auf dieser Website an"
+  },
+  "declinedOnPage": {
+    "message": "$COUNT$ auf dieser Seite abgelehnt",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "declinedTotal": {
+    "message": "$COUNT$ insgesamt",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "detailsLabel": {
+    "message": "Funktionen"
+  },
+  "featureLanguages": {
+    "message": "Erkennt Cookie-Banner in 8 Sprachen"
+  },
+  "featureLocal": {
+    "message": "Läuft lokal in deinem Browser"
+  },
+  "limits": {
+    "message": "Stoppt bei unklaren Optionen. Nicht überall erkannt."
+  },
+  "footer": {
+    "message": "Dein Browser. Deine Wahl."
+  },
+  "readError": {
+    "message": "Einstellungen konnten nicht gelesen werden. Öffne das Erweiterungsfenster erneut."
+  },
+  "saveError": {
+    "message": "Die Einstellung konnte nicht gespeichert werden. Bitte versuche es erneut."
+  }
+}

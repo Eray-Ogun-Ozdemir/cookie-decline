@@ -1,3 +1,4 @@
+import { fillCount, localize, t } from './i18n';
 import { DEFAULT_SETTINGS, GET_SITE, readPausedSites, type SiteReply } from './site';
 import { readCount, tabKey, TOTAL_KEY } from './stats';
 
@@ -8,12 +9,13 @@ const siteToggle = document.querySelector<HTMLInputElement>('#site-enabled')!;
 const siteLabel = document.querySelector<HTMLElement>('#site-name')!;
 const siteStatus = document.querySelector<HTMLElement>('#site-status')!;
 const error = document.querySelector<HTMLElement>('#error')!;
-const pageCount = document.querySelector<HTMLElement>('#page-count')!;
-const totalCount = document.querySelector<HTMLElement>('#total-count')!;
+const pageStat = document.querySelector<HTMLElement>('#page-stat')!;
+const totalStat = document.querySelector<HTMLElement>('#total-stat')!;
+
+localize(document);
+const numbers = new Intl.NumberFormat(document.documentElement.lang);
 
 document.querySelector<HTMLElement>('#version')!.textContent = `v${chrome.runtime.getManifest().version}`;
-
-const SAVE_ERROR = 'Unable to save your preference. Please try again.';
 
 let enabled = true;
 let pausedSites: string[] = [];
@@ -29,22 +31,20 @@ function render() {
   const sitePaused = site !== undefined && pausedSites.includes(site);
   toggle.checked = enabled;
   toggle.disabled = !ready || saving;
-  status.textContent = enabled ? 'Auto-decline on' : 'Paused';
-  description.textContent = enabled
-    ? 'Recognized optional consent is declined and notification prompts are dismissed.'
-    : 'Automatic consent handling is paused on all sites.';
+  status.textContent = t(enabled ? 'statusOn' : 'statusPaused');
+  description.textContent = t(enabled ? 'descriptionOn' : 'descriptionOff');
   document.body.dataset.enabled = String(enabled);
 
-  siteLabel.textContent = site ?? 'This page';
+  siteLabel.textContent = site ?? t('thisPage');
   siteLabel.title = site ?? '';
   siteToggle.checked = site !== undefined && enabled && !sitePaused;
   siteToggle.disabled = !ready || saving || !enabled || site === undefined;
-  siteStatus.textContent = site === undefined ? 'Not running here. Try reloading the page.'
-    : !enabled ? 'Paused on all sites'
-      : sitePaused ? 'Paused on this site' : 'On for this site';
+  siteStatus.textContent = t(site === undefined ? 'siteNotRunning'
+    : !enabled ? 'sitePausedAll'
+      : sitePaused ? 'sitePausedHere' : 'siteOn');
 
-  pageCount.textContent = site === undefined ? '–' : declinedHere.toLocaleString();
-  totalCount.textContent = declinedTotal.toLocaleString();
+  fillCount(pageStat, 'declinedOnPage', site === undefined ? '–' : numbers.format(declinedHere), 'page-count');
+  fillCount(totalStat, 'declinedTotal', numbers.format(declinedTotal), 'total-count');
 }
 
 /** Ask the page's content script, so the extension needs no permission to read tabs. */
@@ -76,7 +76,7 @@ async function initialize() {
     ready = true;
     render();
   } catch {
-    error.textContent = 'Unable to read your preferences. Try reopening the extension popup.';
+    error.textContent = t('readError');
   }
 }
 
@@ -88,7 +88,7 @@ async function save(write: () => Promise<void>) {
   try {
     await write();
   } catch {
-    error.textContent = SAVE_ERROR;
+    error.textContent = t('saveError');
   } finally {
     saving = false;
     // Also puts a switch back when saving failed.

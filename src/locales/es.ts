@@ -3,7 +3,7 @@ import type { Locale } from './types';
 export const es: Locale = {
   reject: [
     'Rechazar todo', 'Rechazar todas', 'Rechazar todas las cookies', 'Rechazar cookies', 'Rechazar las cookies',
-    'Rechazar cookies opcionales', 'Rechazar cookies no esenciales', 'Rechazar cookies no necesarias',
+    'Rechazar cookies opcionales', 'Rechazar opcionales', 'Rechazar cookies no esenciales', 'Rechazar cookies no necesarias',
     'Continuar sin aceptar', 'Solo cookies necesarias', 'Solo las cookies necesarias', 'Solo cookies esenciales',
     'Solo cookies técnicas', 'Usar solo cookies necesarias',
     'Aceptar solo cookies necesarias', 'Aceptar solo las cookies necesarias', 'Aceptar solo las necesarias',

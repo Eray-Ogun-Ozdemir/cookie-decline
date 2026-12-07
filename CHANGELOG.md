@@ -13,11 +13,13 @@ All notable changes to this project are documented here. The format follows [Kee
 - New logo: a cracked cookie shield. The SVG master lives in `public/icons/`, and `npm run icons` regenerates the PNG icons.
 
 ### Fixed
+- Zara's cookie banner (OneTrust) was not declined in Germany and Spain. "Optionale Cookies deaktivieren" and "Rechazar opcionales" now count as rejecting, with "Disable optional cookies" and "İsteğe bağlı çerezleri devre dışı bırak" added as equivalents.
 - Consent switches labeled "Non-necessary", "Not required", "Nicht erforderliche", or "Gerekli değil" were mistaken for necessary cookies and left on. They are now switched off before saving.
 - A lone "Cookie preferences" link in a page footer (samsung.com, poste.it) was mistaken for a consent banner, so the settings opened on their own. The settings of a banner that was just declined also stay shut while it closes.
 - Buttons inside an overlay that switches pointer events off for itself but not for its dialog (iubenda) were treated as unclickable.
 
 ### Added
+- The popup and the extension description are translated into all 8 supported languages (Turkish, German, French, Spanish, Italian, Dutch, and Polish) with Chrome's `_locales` files, and follow Chrome's language. The browser test checks that each language fits in the popup.
 - A count of declined prompts. The toolbar icon shows a badge for the open page, and the popup shows the count for this page and in total. Rejecting, saving settings after switching options off, and dismissing a notification prompt each count once. Counts stay on the device; the page count starts again when the tab loads a new page, including in-app navigation on single-page sites.
 - Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, and Borlabs consent interfaces, each checked on live sites. Short labels such as "Deny", "Ablehnen", and "Reddet" now count, but only on the platform's own reject button. On "accept or subscribe" pages nothing is clicked.
 - "Functional", "Experience", and "Measurement" switches are recognized as optional, with equivalents in the other languages.

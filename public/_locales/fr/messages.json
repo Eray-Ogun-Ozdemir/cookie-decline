@@ -1,0 +1,104 @@
+{
+  "htmlLang": {
+    "message": "fr"
+  },
+  "extensionDescription": {
+    "message": "Refuse les demandes de consentement aux cookies prises en charge et ferme les demandes de notification des sites. 8 langues."
+  },
+  "eyebrow": {
+    "message": "MOINS DE CLICS. PLUS DE CONTRÔLE."
+  },
+  "headline1": {
+    "message": "Cookies refusés."
+  },
+  "headline2": {
+    "message": "Surfez en paix."
+  },
+  "tagline": {
+    "message": "Votre choix, sans dix clics."
+  },
+  "controlsLabel": {
+    "message": "Refus automatique du consentement"
+  },
+  "enabledSwitchLabel": {
+    "message": "Refuser automatiquement les cookies facultatifs"
+  },
+  "siteSwitchLabel": {
+    "message": "Refuser automatiquement sur ce site"
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "readingPreferences": {
+    "message": "Lecture de vos préférences."
+  },
+  "checkingPage": {
+    "message": "Vérification de la page…"
+  },
+  "statusOn": {
+    "message": "Refus automatique activé"
+  },
+  "statusPaused": {
+    "message": "En pause"
+  },
+  "descriptionOn": {
+    "message": "Les cookies facultatifs reconnus sont refusés, les demandes de notification fermées."
+  },
+  "descriptionOff": {
+    "message": "Le refus automatique est en pause sur tous les sites."
+  },
+  "thisPage": {
+    "message": "Cette page"
+  },
+  "siteNotRunning": {
+    "message": "Inactif ici. Rechargez la page."
+  },
+  "sitePausedAll": {
+    "message": "En pause sur tous les sites"
+  },
+  "sitePausedHere": {
+    "message": "En pause sur ce site"
+  },
+  "siteOn": {
+    "message": "Activé sur ce site"
+  },
+  "declinedOnPage": {
+    "message": "$COUNT$ refus sur cette page",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "declinedTotal": {
+    "message": "$COUNT$ au total",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "detailsLabel": {
+    "message": "Fonctionnalités"
+  },
+  "featureLanguages": {
+    "message": "Reconnaît les bannières en 8 langues"
+  },
+  "featureLocal": {
+    "message": "Fonctionne localement dans votre navigateur"
+  },
+  "limits": {
+    "message": "S'arrête en cas de doute. Couverture variable."
+  },
+  "footer": {
+    "message": "Votre navigateur. Votre choix."
+  },
+  "readError": {
+    "message": "Impossible de lire vos préférences. Rouvrez la fenêtre de l'extension."
+  },
+  "saveError": {
+    "message": "Impossible d'enregistrer votre préférence. Veuillez réessayer."
+  }
+}

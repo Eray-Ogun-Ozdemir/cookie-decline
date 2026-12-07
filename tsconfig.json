@@ -8,7 +8,8 @@
     "noEmit": true,
     "skipLibCheck": true,
     "types": ["chrome", "node"],
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true
   },
   "include": ["src/**/*.ts", "tests/**/*.ts"]
 }
