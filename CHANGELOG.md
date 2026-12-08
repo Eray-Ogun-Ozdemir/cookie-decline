@@ -19,6 +19,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Buttons inside an overlay that switches pointer events off for itself but not for its dialog (iubenda) were treated as unclickable.
 
 ### Added
+- A dark theme for the popup that follows the system setting. Colors now live in CSS custom properties, and `tests/contrast.test.ts` checks every text color for 4.5:1 and every switch, dot, and focus color for 3:1 in both themes. The light theme's version number, footer, muted text, and off switch were below these ratios and are a little darker now.
 - HubSpot's cookie banner. Its older version uses links to `javascript:void(0);` as buttons, so such links now count like `#` links. A `javascript:` link that runs code of its own is still never clicked. After the page has handled the click, the link's empty address is not opened, so Chrome logs no security policy error on the page.
 - The popup and the extension description are translated into all 8 supported languages (Turkish, German, French, Spanish, Italian, Dutch, and Polish) with Chrome's `_locales` files, and follow Chrome's language. The browser test checks that each language fits in the popup.
 - A count of declined prompts. The toolbar icon shows a badge for the open page, and the popup shows the count for this page and in total. Rejecting, saving settings after switching options off, and dismissing a notification prompt each count once. Counts stay on the device; the page count starts again when the tab loads a new page, including in-app navigation on single-page sites.

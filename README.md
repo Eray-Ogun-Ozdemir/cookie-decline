@@ -18,10 +18,13 @@
 
 Cookie Decline is a Chrome extension that declines supported cookie consent requests, turns off recognized optional consent settings, and dismisses supported website notification prompts. It runs entirely in your browser: no backend, no telemetry, no tracking.
 
-The interface is in English. Consent detection supports **English, German, Turkish, French, Spanish, Italian, Dutch, and Polish**.
+The popup and consent detection both support **English, German, Turkish, French, Spanish, Italian, Dutch, and Polish**.
 
 <p align="center">
-  <img src="docs/images/popup.png" alt="Cookie Decline popup with the auto-decline switch turned on" width="300">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/popup-dark.png">
+    <img src="docs/images/popup.png" alt="Cookie Decline popup with the auto-decline switch turned on" width="300">
+  </picture>
   &nbsp;&nbsp;
   <img src="docs/images/demo.png" alt="Demo page showing a German cookie banner with Alle ablehnen" width="480">
 </p>
@@ -36,7 +39,7 @@ The interface is in English. Consent detection supports **English, German, Turki
 - Recognizes the markup of common consent platforms: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, Borlabs, and HubSpot. "Accept or subscribe" pages are left for you to decide.
 - Works inside open Shadow DOM, as used by Usercentrics and other modern consent platforms.
 - Shows how many prompts it declined: a badge on the toolbar icon for the open page, and counts for this page and in total in the popup.
-- The popup is available in the same 8 languages, following Chrome's language.
+- The popup is available in the same 8 languages, following Chrome's language, and switches to a dark theme with the system setting.
 - Includes a global on/off switch, a switch for the current website, an install-free preview, and automated browser tests.
 
 ## How it works

@@ -16,10 +16,13 @@
 
 Cookie Decline, desteklenen çerez onay pencerelerini otomatik olarak reddeden, tanınan isteğe bağlı izin ayarlarını kapatan ve web sitelerinin bildirim izni pencerelerini erteleyen bir Chrome eklentisidir. Tamamen tarayıcında çalışır: sunucu, telemetri ya da takip yoktur.
 
-Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca, Türkçe, Fransızca, İspanyolca, İtalyanca, Felemenkçe ve Lehçe** olarak tanınır.
+Açılır pencere de çerez pencerelerinin tanınması da **İngilizce, Almanca, Türkçe, Fransızca, İspanyolca, İtalyanca, Felemenkçe ve Lehçe** dillerini destekler.
 
 <p align="center">
-  <img src="docs/images/popup.png" alt="Otomatik reddetme anahtarı açık Cookie Decline penceresi" width="300">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/popup-dark.png">
+    <img src="docs/images/popup.png" alt="Otomatik reddetme anahtarı açık Cookie Decline penceresi" width="300">
+  </picture>
 </p>
 
 ## Özellikler
@@ -32,7 +35,7 @@ Arayüz İngilizcedir. Çerez pencereleri **İngilizce, Almanca, Türkçe, Frans
 - Yaygın onay platformlarını yapısından tanır: OneTrust, Cookiebot, Didomi, Usercentrics, Osano, Google Funding Choices, Quantcast, Sourcepoint, TrustArc, CookieYes, Complianz, iubenda, Borlabs ve HubSpot. "Kabul et ya da abone ol" sayfalarında kararı sana bırakır.
 - Usercentrics gibi platformların kullandığı açık Shadow DOM içinde de çalışır.
 - Kaç isteği reddettiğini gösterir: açık sayfa için araç çubuğundaki simgede bir rozet, açılır pencerede de bu sayfadaki ve toplam sayı.
-- Açılır pencere de aynı 8 dilde, Chrome'un diline göre görünür.
+- Açılır pencere de aynı 8 dilde, Chrome'un diline göre görünür; sistem karanlık temadaysa karanlık temaya geçer.
 - Tüm siteler için ve yalnızca açık olan site için ayrı durdurma/sürdürme anahtarları, kurulumsuz önizleme ve otomatik tarayıcı testleri içerir.
 
 ## Chrome'a kurulum
