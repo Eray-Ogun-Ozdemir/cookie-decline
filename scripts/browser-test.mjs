@@ -237,6 +237,14 @@ try {
   // Show a typical address instead of the test server's.
   await popup.locator('#site-name').evaluate(element => { element.textContent = 'example.com'; });
   await popup.locator('body').screenshot({ path: join(output, 'popup.png') });
+  // Dark mode follows the system setting.
+  await popup.emulateMedia({ colorScheme: 'dark' });
+  assert.equal(await popup.evaluate(() => getComputedStyle(document.documentElement).backgroundColor), 'rgb(17, 25, 21)');
+  await popup.locator('body').screenshot({ path: join(output, 'popup-dark.png') });
+  assert.ok(await popup.evaluate(() => document.documentElement.scrollHeight) <= 600, 'dark popup exceeds Chrome\'s 600px limit');
+  await popup.emulateMedia({ colorScheme: 'light' });
+  assert.equal(await popup.evaluate(() => getComputedStyle(document.documentElement).backgroundColor), 'rgb(246, 247, 242)');
+  console.log('PASS: popup follows the light and dark color scheme.');
   assert.ok(await popup.evaluate(() => document.documentElement.scrollHeight) <= 600, 'popup exceeds Chrome\'s 600px limit');
 
   await popup.locator('#site-enabled').uncheck();
